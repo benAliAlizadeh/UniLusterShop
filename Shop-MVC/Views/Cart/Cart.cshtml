@@ -1,0 +1,107 @@
+﻿﻿@using Shop_Domain.ViewModels
+@model List<CartOrderDetailsViewModel>
+@{
+    ViewData["Title"] = "سبد خرید - لوستر شاپ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section MetaTags {
+    <meta content="سبد خرید لوستر شاپ , خرید اینترنتی,سایت فروشگاهی,فروشگاه لوستر شاپ,لوستر شاپ,فروشگاه اینترنتی لوستر شاپ" name="keywords" />
+    <meta content="با ورود در لوستر شاپ خرید های خود را آسان کنید - فروشگاه اینترنتی لوستر شاپ." name="description" />
+    <meta property="og:type" content="Cart" />
+    <meta property="og:title" content="سبد خرید" />
+    <meta property="og:description" content="فروشگاه اینترنتی لوستر شاپ - سبد خرید 😉" />
+    <meta property="og:image" content="https://gal-apar.ir/assets/images/logo/logo.png" />
+    <meta property="og:url" content="https://gal-apar.ir/assets/images/logo/logo.png" />
+    <meta property="og:site_name" content="لوستر شاپ" />
+    <meta name="twitter:title" content="سبد خرید لوستر شاپ">
+    <meta name="twitter:description" content="بیا آنلاین بخر و آنلاین بفروش 😉">
+    <meta name="twitter:image" content="https://gal-apar.ir/assets/images/logo/logo.png">
+    <link rel="profile" href="https://gal-apar.ir/products">
+}
+
+<div class="breadcrumb-area breadcrumb-area-padding-2 bg-gray-2">
+    <div class="custom-container">
+        <div class="breadcrumb-content text-center">
+            <ul>
+                <li>
+                    <a href="/" title="لوستر شاپ">لوستر شاپ</a>
+                </li>
+                <li class="active"> سبد خرید </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="cart-area pt-75 pb-35">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+
+                <div class="ls-cart-card">
+                    <div class="ls-cart-pad">
+                        <h2 class="ls-cart-title">🛒 سبد خرید شما</h2>
+                        <div class="ls-cart-note">
+                            اینجا تعداد و محصولاتت رو مدیریت کن. وقتی آماده بودی، ادامه خرید رو بزن تا بری مرحله پرداخت.
+                        </div>
+
+                        @if (Model != null)
+                        {
+                            if (Model.Count > 0)
+                            {
+                                <div class="cart-table-content">
+                                    <div class="table-content table-responsive">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th class="width-thumbnail">محصولات</th>
+                                                    <th class="width-name"></th>
+                                                    <th class="width-quantity">تعداد</th>
+                                                    <th class="width-price"> قیمت</th>
+                                                    <th class="width-remove"></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="detailsList">
+                                                <partial name="_CardOrderDetails" model="Model" />
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <div class="ls-cart-divider"></div>
+
+                                    <div class="cart-shiping-update-wrapper">
+                                        <div class="continure-clear-btn">
+                                            <div class="continure-btn">
+                                                <a href="/Checkout" class="@((User.Identity.IsAuthenticated) ? "Continueshop" : "LoginClass")" title="خرید"> ادامه خرید </a>
+                                            </div>
+                                            <div class="clear-btn">
+                                                <a href="/Products"><i class="fad fa-shopping-cart" title="فروشگاه"></i> بازگشت به فروشگاه </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div>
+                                    <h2>شما محصولی به سبد اضافه نکردید ، برای دیدن محصولات به <a href="/Products" title="فروشگاه">فروشگاه</a> بروید</h2>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div>
+                                <h2>شما محصولی به سبد اضافه نکردید ، برای دیدن محصولات به <a href="/Products" title="فروشگاه">فروشگاه</a> بروید</h2>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@*@section Scripts{
+    <script src="~/js/cart.js"></script>
+}*@
+

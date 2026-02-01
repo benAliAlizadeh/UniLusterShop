@@ -1,0 +1,107 @@
+﻿﻿@using Shop_Domain.ViewModels
+@model CheckoutPostWithoutAddress
+
+<div class="account-details-form">
+    <form asp-action="_AddAddress" method="post">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="account-info input-style mb-30">
+                    <label>نام‌کامل گیرنده*</label>
+                    <input asp-for="ReceiverFullName" type="text" placeholder="تحویل گیرنده" required>
+                    <label><span asp-validation-for="ReceiverFullName" class="text-danger"></span></label>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="account-info input-style mb-30">
+                    <label>کد ملی (اختیاری)</label>
+                    <input asp-for="NationalCode" placeholder="کد ملی 10 رقمی گیرنده">
+                    <label><span asp-validation-for="NationalCode" class="text-danger"></span></label>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="select-style account-info input-style mb-30">
+                    <label>استان*</label>
+                    <select asp-for="Ostan" class="select-active" required>
+                        <option></option>
+                        <option>آذربایجان شرقی</option>
+                        <option>آذربایجان غربی</option>
+                        <option>اردبیل</option>
+                        <option>اصفهان</option>
+                        <option>البرز</option>
+                        <option>ایلام</option>
+                        <option>بوشهر</option>
+                        <option>تهران</option>
+                        <option>چهارمحال و بختیاری</option>
+                        <option>خراسان جنوبی</option>
+                        <option>خراسان رضوی</option>
+                        <option>خراسان شمالی</option>
+                        <option>خوزستان</option>
+                        <option>زنجان</option>
+                        <option>سمنان</option>
+                        <option>سیستان و بلوچستان</option>
+                        <option>فارس</option>
+                        <option>قزوین</option>
+                        <option>قم</option>
+                        <option>کردستان</option>
+                        <option>کرمان</option>
+                        <option>کرمانشاه</option>
+                        <option>کهگیلویه وبویراحمد</option>
+                        <option>گلستان</option>
+                        <option>گیلان</option>
+                        <option>لرستان</option>
+                        <option>مازندران</option>
+                        <option>مرکزی</option>
+                        <option>هرمزگان	</option>
+                        <option>همدان</option>
+                        <option>یزد</option>
+                    </select>
+                    <label><span asp-validation-for="Ostan" class="text-danger"></span></label>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="account-info input-style mb-30">
+                    <label>شهر*</label>
+                    <input asp-for="City" type="text" placeholder="شهر" required>
+                    <label><span asp-validation-for="City" class="text-danger"></span></label>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="account-info input-style mb-30">
+                    <label>پلاک*</label>
+                    <input asp-for="No" type="text" placeholder="پلاک" required>
+                    <label><span asp-validation-for="No" class="text-danger"></span></label>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="account-info input-style mb-30">
+                    <label>واحد</label>
+                    <input asp-for="Unit" type="text" placeholder="واحد">
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="account-info input-style mb-30">
+                    <label>کد پستی*</label>
+                    <input asp-for="PostCode" tplaceholder="کد پستی" required>
+                    <label><span asp-validation-for="PostCode" class="text-danger"></span></label>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="account-info input-style mb-30">
+                    <label>شماره موبایل*</label>
+                    <input asp-for="PhoneNumber" type="text" placeholder="شماره موبایل" required>
+                    <label><span asp-validation-for="PhoneNumber" class="text-danger" required></span></label>
+                </div>
+            </div>
+            <div class="col-lg-12">
+                <div class="account-info input-style">
+                    <label>آدرس کامل*</label>
+                    <input asp-for="Postal" placeholder="آدرس منزل خود را با دقت تایپ نمائید" type="text" required>
+                    <label><span asp-validation-for="Postal" class="text-danger"></span></label>
+                </div>
+            </div>
+        </div>
+        <div class="account-info-btn">
+            <button type="submit">ثبت آدرس</button>
+        </div>
+    </form>
+</div>

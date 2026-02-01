@@ -1,0 +1,112 @@
+﻿﻿@using Shop_Domain.ViewModels
+@model SelerViewModel
+@{
+    ViewData["Title"] = "ثبت نام فروشنده";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section MetaTags {
+    <meta content="پنل فروشندگی لوستر شاپ ,پنل فروشندگی, فروشنده شوید , خرید اینترنتی,سایت فروشگاهی,فروشگاه لوستر شاپ,لوستر شاپ,فروشگاه اینترنتی لوستر شاپ" name="keywords" />
+    <meta content="ثبت نام فروشنده - فروشگاه اینترنتی لوستر شاپ." name="description" />
+    <meta property="og:type" content="register" />
+    <meta property="og:title" content="ثبت نام فروشنده" />
+    <meta property="og:description" content="فروشگاه اینترنتی لوستر شاپ - ثبت نام فروشنده 😉" />
+    <meta property="og:image" content="https://gal-apar.ir/assets/images/logo/logo.png" />
+    <meta property="og:url" content="https://gal-apar.ir/assets/images/logo/logo.png" />
+    <meta property="og:site_name" content="لوستر شاپ" />
+    <meta name="twitter:title" content="ثبت نام فروشنده لوستر شاپ">
+    <meta name="twitter:description" content="بیا آنلاین بخر و آنلاین بفروش 😉">
+    <meta name="twitter:image" content="https://gal-apar.ir/assets/images/logo/logo.png">
+    <link rel="profile" href="https://gal-apar.ir">
+}
+<div class="breadcrumb-area breadcrumb-area-padding-2 bg-gray-2">
+    <div class="custom-container">
+        <div class="breadcrumb-content text-center">
+            <ul>
+                <li>
+                    <a href="/" title="لوستر شاپ">صفحه اصلی</a>
+                </li>
+                <li class="active"> فروشنده لوستر شاپ شو </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="login-register-area pt-75 pb-75">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4"></div>
+
+            <div class="col-lg-6">
+                <!-- فقط کلاس اضافه شد؛ ساختار همونه -->
+                <div class="login-register-wrap login-register-gray-bg">
+                    <div class="login-register-title">
+                        <h1>فروشنده شو 👇</h1>
+                    </div>
+
+                    <div class="login-register-form">
+                        <p> ⚠️ لطفا در پر کردن اطلاعات دقت کنید، بعد از تایید اطلاعات دیگر قابل تغییر نخواهد بود </p>
+
+                        <form class="row" action="SellerRegister" method="post" enctype="multipart/form-data">
+                            <div class="login-register-input-style input-style input-style-white">
+                                <label>شماره موبایل</label>
+                                <input type="text" value="@User.FindFirst("PhoneNumber").Value" disabled>
+                            </div>
+
+                            <div class="login-register-input-style input-style input-style-white col-md-6">
+                                <label>نام‌ فروشگاه، شرکت، کسب‌و‌کار،.. *</label>
+                                <input asp-for="StoreName" type="text">
+                                <label><span asp-validation-for="StoreName" class="text-danger"></span></label>
+                            </div>
+
+                            <div class="login-register-input-style input-style input-style-white col-md-6">
+                                <label>کد ملی *</label>
+                                <input asp-for="NationalCode" type="number">
+                                <label><span asp-validation-for="NationalCode" class="text-danger"></span></label>
+                            </div>
+
+                            <div class="login-register-input-style input-style input-style-white">
+                                <label>آدرس‌ فروشگاه، شرکت، کسب‌و‌کار، منزل،.. *</label>
+                                <input asp-for="StoreAddress" type="text">
+                                <label><span asp-validation-for="StoreAddress" class="text-danger"></span></label>
+                            </div>
+
+                            <div class="login-register-input-style input-style input-style-white">
+                                <label>توضیح کوتاه کسب‌و‌کار *</label>
+                                <input asp-for="StoreDescription" type="text">
+                                <label><span asp-validation-for="StoreDescription" class="text-danger"></span></label>
+                            </div>
+
+                            <div class="login-register-input-style input-style input-style-white">
+                                <label> (بدون IR)شماره شبایی که به نام خودتان باشد *</label>
+                                <input asp-for="ShabaNumber" type="number">
+                                <label><span asp-validation-for="ShabaNumber" class="text-danger"></span></label>
+                            </div>
+
+                            <div class="login-register-input-style input-style input-style-white col-md-6">
+                                <label>عکس کارت ملی *</label>
+                                <input asp-for="ContractNationalCard" type="file" value="انتخاب عکس">
+                                <label><span asp-validation-for="ContractNationalCard" class="text-danger"></span></label>
+                            </div>
+
+                            <div class="login-register-input-style input-style input-style-white col-md-6">
+                                <label>عکس شناسنامه *</label>
+                                <input asp-for="ContractBirthCertificate" type="file" value="انتخاب عکس">
+                                <label><span asp-validation-for="ContractBirthCertificate" class="text-danger"></span></label>
+                            </div>
+
+                            <div class="privacy-policy-wrap">
+                                <p><i class="far fa-info-circle"></i> با ثبت این فرم قوانین و قرارداد فروشندگی لوستر شاپ را مطالعه کرده و میپزیرم</p>
+                            </div>
+
+                            <div class="login-register-btn">
+                                <button type="submit">ثبت و ارسال</button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

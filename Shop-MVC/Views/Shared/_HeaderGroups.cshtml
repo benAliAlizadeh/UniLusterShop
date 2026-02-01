@@ -1,0 +1,42 @@
+﻿@using Shop_Domain.ViewModels
+@model CategoreisViewModel
+
+@foreach (var item in Model.Categories)
+{
+    <li class="sub-mega-menu sub-mega-menu-width-22">
+        <a class="menu-title" href="/Category/@item.CategoryId?category=@item.Name" title="@item.Name"> @item.Name </a>
+        <ul>
+            @foreach (var child in Model.CategoriesChild)
+            {
+                if (child.ParentId == item.CategoryId)
+                {
+                    <li><a href="/Category/@child.CategoryId?category=@child.Name"> @child.Name </a></li>
+                }
+            }
+        </ul>
+    </li>
+}
+
+
+
+@*<li class="sub-mega-menu sub-mega-menu-width-34">
+    <div class="menu-banner-wrap">
+        <a href="product-details.html"><img src="assets/images/banner/menu-banner.jpg" alt=""></a>
+        <div class="menu-banner-content">
+            <h4>شخصی</h4>
+            <h3> ماشین ریش تراش</h3>
+            <div class="menu-banner-price">
+                <span class="new-price">35,000 تومن</span>
+                <span class="old-price">45,000 تومن</span>
+            </div>
+            <div class="menu-banner-btn">
+                <a href="product-details.html"> اکنون خرید کنید </a>
+            </div>
+        </div>
+        <div class="menu-banner-discount">
+            <h3>
+                <span>22%</span>تخفیف
+            </h3>
+        </div>
+    </div>
+</li>*@

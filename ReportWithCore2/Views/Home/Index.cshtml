@@ -1,0 +1,15 @@
+﻿@using Stimulsoft.Report.Mvc
+@model int
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+@Html.StiNetCoreViewer(new StiNetCoreViewerOptions()
+{
+    Actions =
+    {
+        GetReport = "Report?id=" + Model,
+        ViewerEvent = "ViewerEvent"
+    }
+})
+

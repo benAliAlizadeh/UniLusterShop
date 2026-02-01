@@ -1,0 +1,112 @@
+﻿﻿@using Shop_Domain.ViewModels
+@model Wishlist
+@{
+    ViewData["Title"] = "لیست خرید و علاقه مندی ها";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="breadcrumb-area breadcrumb-area-padding-2 bg-gray-2">
+    <div class="custom-container">
+        <div class="breadcrumb-content text-center">
+            <ul>
+                <li>
+                    <a href="/" title="لوستر شاپ">لوستر شاپ</a>
+                </li>
+                <li class="active">لیست خواسته های @Model.FullName  عزیز</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="wishlist-area pt-75 pb-75">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+
+                <div class="ls-cart-card">
+                    <div class="ls-cart-pad">
+                        <h2 class="ls-cart-title">❤️ لیست علاقه‌مندی‌ها</h2>
+                        <div class="ls-cart-note">
+                            اینجا محصولاتی که پسندیدی نگه داشته می‌شن. می‌تونی لینک لیستت رو هم با دیگران به اشتراک بذاری.
+                        </div>
+
+                        @if (Model.Wishlists.Count > 0)
+                        {
+                            <div class="wishlist-table-content">
+                                <div class="table-content table-responsive">
+                                    <table>
+                                        <tbody>
+                                            @foreach (var item in Model.Wishlists)
+                                            {
+                                                <tr>
+                                                    @if (Model.IsUserSelf)
+                                                    {
+                                                        <td class="wishlist-product-thumbnail">
+                                                            <a href="#" class="RemoveLike" data-userid="@Model.UserId" data-productid="@item.ProductId" title="حذف کالا"><i class="far fa-times"></i></a>
+                                                        </td>
+                                                    }
+                                                    <td class="wishlist-product-img">
+                                                        <a title="@item.PictureName" href="/Product/@item.ProductId?product=@item.ProductName"><img src="~/ProductImag/@item.PictureName" alt="@item.ProductName" title="@item.ProductName"></a>
+                                                    </td>
+                                                    <td class="wishlist-product-info">
+                                                        <h5><a href="product-details.html"> @item.ProductName </a></h5>
+                                                        <div class="wishlist-product-price">
+                                                            @switch (item.Discount)
+                                                            {
+                                                                case > 0:
+                                                                    {
+                                                                        <span class="new-price">@((item.Price - (item.Price * (item.Discount * ((decimal)0.01)))).ToString("#,0")) تومان</span>
+                                                                        <span class="old-price">@item.Price.ToString("#,0") تومان</span>
+                                                                        break;
+                                                                    }
+                                                                default:
+                                                                    {
+                                                                        <span>@item.Price.ToString("#,0") تومن</span>
+                                                                        break;
+                                                                    }
+                                                            }
+                                                        </div>
+                                                    </td>
+
+                                                    <td class="wishlist-product-add-wrap">
+                                                        <div class="wishlist-product-add">
+                                                            <a title="@item.PictureName" href="/Product/@item.ProductId?product=@item.ProductName">مشاهده کالا 🌱</a>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <h4>@Model.FullName کالایی به خاسته هاش اضافه نکرده 🥲</h4>
+                        }
+
+                        <div class="wishlist-bottom">
+                            <div class="wishlist-social-wrap">
+                                <span>اشتراک گذاری:</span>
+                                <p>میتوانید با کپی کردن لینک قرار گرفته لیست خرید خود را به فرد مورد نظر بفرستید</p>
+                            </div>
+                            <div class="wishlist-link">
+                                <span>پیوند خواسته ها:</span>
+                                <div class="wishlist-input-wrap">
+                                    <div class="wishlist-input">
+                                        <input id="copy" data-userid="@Model.UserId" type="url" value="">
+                                    </div>
+                                    <div class="wishlist-btn">
+                                        <a class="cbtn" data-clipboard-action="copy" data-original-title="Copied!" data-clipboard-target="#copy">کپی</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

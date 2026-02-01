@@ -1,0 +1,208 @@
+﻿@page
+@model Shop_MVC.Pages.Admin.EditModel
+@{
+}
+
+<div class="content-detached">
+    <div class="content-body">
+        <div class="">
+            <div class="card" style="height: 2000.56px;">
+                <div class="card-header">
+                    <h4 class="card-title" id="basic-layout-colored-form-control">@Model.model.ProductName</h4>
+                    <a class="heading-elements-toggle"><i class="la la-ellipsis-v font-medium-3"></i></a>
+                    <div class="heading-elements">
+                        <ul class="list-inline mb-0">
+                            <li><a data-action="collapse"><i class="ft-minus"></i></a></li>
+                            <li><a data-action="reload"><i class="ft-rotate-cw"></i></a></li>
+                            <li><a data-action="expand"><i class="ft-maximize"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-content collapse show">
+                    <div class="card-body">
+
+                        <div class="card-text">
+                            <p>You can always change the border color of the form controls using <code>border-*</code> class. In this example we have user <code>border-primary</code> class for form controls. Form action buttons are on the bottom right position.</p>
+                        </div>
+
+                        <form class="form" method="post" enctype="multipart/form-data">
+                            <input type="hidden" asp-for="model.ProductId" />
+                            <div class="form-body">
+                                <h4 class="form-section"><i class="la la-eye"></i> اطلاعات کلی</h4>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label asp-for="model.ProductName"></label>
+                                            <input asp-for="model.ProductName" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="model.ProductName" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label asp-for="model.PageTitle"></label>
+                                            <input asp-for="model.PageTitle" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="model.PageTitle" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label asp-for="model.Made"></label>
+                                            <input asp-for="model.Made" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="model.Made" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label asp-for="model.HasVariety"></label>
+                                            <input asp-for="model.HasVariety" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="model.HasVariety" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label asp-for="model.ShortDescription"></label>
+                                    <input asp-for="model.ShortDescription" type="text" class="form-control border-primary">
+                                    <span asp-validation-for="model.ShortDescription" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="model.Description"></label>
+                                    <textarea asp-for="model.Description" rows="5" class="form-control border-primary"></textarea>
+                                    <span asp-validation-for="model.Description" class="text-danger"></span>
+                                </div>
+
+                                <h4 class="form-section">💰 تایین قیمت &amp; هزینه ها</h4>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label asp-for="model.Price"></label>
+                                            <input asp-for="model.Price" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="model.Price" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label asp-for="model.QuantityInStock"></label>
+                                            <input asp-for="model.QuantityInStock" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="model.QuantityInStock" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label asp-for="model.ShippingCost"></label>
+                                            <input asp-for="model.ShippingCost" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="model.ShippingCost" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label asp-for="model.Discount"></label>
+                                            <input asp-for="model.Discount" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="model.Discount" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                @if (Model.model.HasVariety != null)
+                                {
+                                    <h4 class="form-section">🌈 تایین ویژگی ها</h4>
+                                    <div id="Variety">
+                                        @if (Model.model.HasVariety == "color")
+                                        {
+                                            <div id="ColorVariety" class="form-group">
+                                                <label>🌈 رنگ های خود را وارد کنید </label>
+                                                <div class="row p-2" id="colors" data-colornum="@Model.model.colors.Length">
+                                                    @{
+                                                        int i = 1;
+                                                    }
+                                                    @foreach (var item in Model.model.colors)
+                                                    {
+                                                        <div class="col-2 d-flex align-items-center justify-content-center" id="clr@(i)">
+                                                            <label for="colorInput@(i)" class="color-label" id="colorInputLabel@(i)" style="background-color:@(item);"></label>
+                                                            <input name="color[]" type="color" class="colorInput" id="colorInput@(i)" data-color="@(i)" value="@item" title="رنگ خود را انتخاب کنید">
+                                                        </div>
+                                                        i++;
+                                                    }
+                                                </div>
+                                                <div class="p-2">
+                                                    <label>تعداد: </label>
+                                                    <a role="button" class="colorAdd text-center">➕ افزودن</a>
+                                                    <a role="button" class="colorRemove text-center">➖ کم کردن</a>
+                                                </div>
+                                            </div>
+                                        }
+                                        else if (Model.model.HasVariety == "size")
+                                        {
+                                            <div id="SizeVariety" class="form-group">
+                                                <label>🔢 سایز های خود را وارد کنید (بزرگ، کوچیک، 30، 31، ..)</label>
+                                                <input asp-for="model.Size" type="text" data-role="tagsinput" />
+                                            </div>
+                                        }
+                                    </div>
+                                }
+
+                                <h4 class="form-section">🖼️ عکس ها</h4>
+                                <div class="row">
+                                    <div class="col-md-3 col-sm-6 form-group">
+                                        <label for="up1"><img src="~/ProductImag/@((string.IsNullOrEmpty(Model.model.Picture1))? "download.jpg" : Model.model.Picture1)" class="img-input" id="img1" /></label><input asp-for="model.PictureOne" type="file" id="up1" accept="image/*" class="upload-input" />
+                                    </div>
+                                    <div class="col-md-3 col-sm-6 form-group" id="pic2">
+                                        <label for="up2"><img src="~/ProductImag/@((string.IsNullOrEmpty(Model.model.Picture2))? "download.jpg" : Model.model.Picture2)" class="img-input" id="img2" /></label><input asp-for="model.PictureTwo" type="file" id="up2" accept="image/*" class="upload-input" />
+                                    </div>
+                                    <div class="col-md-3 col-sm-6 form-group" id="pic3">
+                                        <label for="up3"><img src="~/ProductImag/@((string.IsNullOrEmpty(Model.model.Picture3))? "download.jpg" : Model.model.Picture3)" class="img-input" id="img3" /></label><input asp-for="model.PictureThree" type="file" id="up3" accept="image/*" class="upload-input" />
+                                    </div>
+                                    <div class="col-md-3 col-sm-6 form-group" id="pic4">
+                                        <label for="up4"><img src="~/ProductImag/@((string.IsNullOrEmpty(Model.model.Picture4))? "download.jpg" : Model.model.Picture4)" class="img-input" id="img4" /></label><input asp-for="model.PictureFour" type="file" id="up4" accept="image/*" class="upload-input" />
+                                    </div>
+                                </div>
+
+                                <h4 class="form-section">🏷️ برچسب ها</h4>
+                                <div class="form-group">
+                                    <input asp-for="model.Tags" type="text" class="form-control border-primary" />
+                                </div>
+
+                                <h4 class="form-section">🏁 گروه ها</h4>
+                                <div class="row form-group">
+                                    @foreach (var item in Model.model.Categories)
+                                    {
+                                        bool isSelect = Model.model.SelectedCategories.Any(c => c == item.CategoryId);
+                                        <div class="form-check col-md-3">
+                                            <label class="form-check-label">
+                                                @if (isSelect)
+                                                {
+                                                    <input name="selectedCategories[]" value="@item.CategoryId" class="form-check-input" type="checkbox" checked>
+                                                }
+                                                else
+                                                {
+                                                    <input name="selectedCategories[]" value="@item.CategoryId" class="form-check-input" type="checkbox">
+                                                }
+                                                @item.Name
+                                            </label>
+                                        </div>
+                                    }
+
+                                </div>
+                            </div>
+
+                            <div class="form-actions text-left">
+                                <button type="button" class="btn btn-warning mr-1">
+                                    <i class="ft-x"></i> Cancel
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="la la-check-square-o"></i> Save
+                                </button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,175 @@
+﻿﻿@using Shop_Domain.ViewModels
+@model ContactUsViewModel
+@{
+    ViewData["Title"] = "تماس با لوستر شاپ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section MetaTags {
+    <meta content="خرید اینترنتی,سایت فروشگاهی,فروشگاه لوستر شاپ,لوستر شاپ,فروشگاه اینترنتی لوستر شاپ" name="keywords" />
+    <meta content="فروشگاه اینترنتی لوستر شاپ یک پلتفرم یرای خرید و فروش بوده تا بتواند در آنلاین کردن کسب و کار ها نقش مفیدی ایفا کند, و به دنبال جذب رضایت خریدار و همچنین فروشنده میباشد." name="description" />
+    <meta property="og:type" content="store" />
+    <meta property="og:title" content="فروشگاه اینترنتی لوستر شاپ" />
+    <meta property="og:description" content="فروشگاه اینترنتی لوستر شاپ یبیا آنلاین بخر و آنلاین بفروش 😉" />
+    <meta property="og:image" content="https://gal-apar.ir/assets/images/logo/logo.png" />
+    <meta property="og:url" content="https://gal-apar.ir/assets/images/logo/logo.png" />
+    <meta property="og:site_name" content="لوستر شاپ" />
+    <meta name="twitter:title" content="فروشگاه اینترنتی لوستر شاپ">
+    <meta name="twitter:description" content="بیا آنلاین بخر و آنلاین بفروش 😉">
+    <meta name="twitter:image" content="https://gal-apar.ir/assets/images/logo/logo.png">
+    <link rel="profile" href="https://gal-apar.ir/AboutUs">
+}
+
+<div class="breadcrumb-area breadcrumb-area-padding-2 bg-gray-2">
+    <div class="custom-container">
+        <div class="breadcrumb-content text-center">
+            <ul>
+                <li><a href="/">لوستر شاپ</a></li>
+                <li class="active">تماس با ما</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="custom-container ls-section">
+    <div class="row align-items-stretch">
+        <div class="col-lg-7 mb-25">
+            <div class="ls-card">
+                <div class="ls-card__pad">
+                    <div class="ls-hero__badge">
+                        <i class="far fa-paper-plane"></i>
+                        پیام شما مستقیم ثبت می‌شود
+                    </div>
+                    <h3 class="ls-card__title" style="margin-top: 12px;">یه پیام دارم برا لوستر شاپ عزیز!</h3>
+                    <p class="ls-card__muted">از فرم زیر ارسال کن 👇😊</p>
+
+                    <form class="contact-form-style ls-form" action="ContactUs" method="post">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="input-style mb-20">
+                                    <input asp-for="Message.Name" placeholder="اسم قشنگت" type="text">
+                                    <span asp-validation-for="Message.Name" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="input-style mb-20">
+                                    <input asp-for="Message.Email" placeholder="ایمیلت" type="email">
+                                    <span asp-validation-for="Message.Email" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="input-style mb-20">
+                                    <input asp-for="Message.Title" placeholder="موضوع" type="text">
+                                    <span asp-validation-for="Message.Title" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="textarea-style mb-15">
+                                    <textarea asp-for="Message.Text" placeholder="پیام"></textarea>
+                                    <span asp-validation-for="Message.Text" class="text-danger"></span>
+                                </div>
+
+                                <button class="submit" type="submit">
+                                    ارسال پیام <i class="far fa-long-arrow-left"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <p class="form-messege"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5 mb-25">
+            <div class="ls-card" style="height:100%;">
+                <div class="ls-card__pad">
+                    <h3 class="ls-card__title">راه‌های ارتباطی</h3>
+                    <p class="ls-card__muted">هر روشی راحت‌تری انتخاب کن.</p>
+
+                    <div class="ls-divider"></div>
+
+                    <div class="single-contact-info2-wrap" style="padding: 10px 0;">
+                        <div class="single-contact-info2-icon">
+                            <i class="fal fa-phone"></i>
+                        </div>
+                        <div class="single-contact-info2-content">
+                            <p>شماره واتساپ و تماس پشتیبانی</p>
+                            <h2><a href="tel:@Model.WebInfo.PhoneNumber">@Model.WebInfo.PhoneNumber</a></h2>
+                            <h2><a href="tel:@Model.WebInfo.PhoneNumber2">@Model.WebInfo.PhoneNumber2</a></h2>
+                        </div>
+                    </div>
+
+                    <div class="single-contact-info2-wrap" style="padding: 10px 0;">
+                        <div class="single-contact-info2-icon">
+                            <i class="fal fa-envelope"></i>
+                        </div>
+                        <div class="single-contact-info2-content">
+                            <p>ایمیل لوستر شاپ</p>
+                            <h3><a href="#">@Model.WebInfo.Email</a></h3>
+                        </div>
+                    </div>
+
+                    <div class="single-contact-info2-wrap" style="padding: 10px 0;">
+                        <div class="single-contact-info2-icon">
+                            <i class="fal fa-map-marked-alt"></i>
+                        </div>
+                        <div class="single-contact-info2-content">
+                            <p>آدرس شرکت</p>
+                            <h4><a href="@Model.WebInfo.Location">@Model.WebInfo.Address</a></h4>
+                        </div>
+                    </div>
+
+                    <div class="single-contact-info2-wrap" style="padding: 10px 0;">
+                        <div class="single-contact-info2-icon">
+                            <i class="fal fa-phone-office"></i>
+                        </div>
+                        <div class="single-contact-info2-content">
+                            <p>صفحات مجازی</p>
+                            <!-- مهم: همین کلاس‌ها باید بمونه چون JS پرشون می‌کنه -->
+                            <h3 class="footer-social-icon tooltip-style-4 socials"></h3>
+                        </div>
+                    </div>
+
+                    <div class="ls-divider"></div>
+
+                    <div class="ls-card__muted">
+                        اگر پیام فوری داری، از شماره پشتیبانی استفاده کن—جواب سریع‌تر می‌گیری.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- نوار تماس پایین (کلاس‌های email/phone حفظ شود) -->
+<div class="contact-area bg-gray-2">
+    <div class="custom-container">
+        <div class="row">
+            <div class="col-xl-3 col-lg-6 col-md-6 col-12 col-sm-6">
+                <div class="single-contact-wrap text-center">
+                    <h4>ارسال لوستر شاپ</h4>
+                    <p>به سراسر کشور</p>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6 col-md-6 col-12 col-sm-6">
+                <div class="single-contact-wrap text-center">
+                    <h4>ایمیل لوستر شاپ</h4>
+                    <p class="email"></p>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6 col-md-6 col-12 col-sm-6">
+                <div class="single-contact-wrap text-center">
+                    <h4>پشتیبانی</h4>
+                    <p class="phone"></p>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6 col-md-6 col-12 col-sm-6">
+                <div class="single-contact-wrap text-center">
+                    <h4>لوستر شاپ با شماست</h4>
+                    <p>هفت روز هفته</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

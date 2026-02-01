@@ -1,0 +1,61 @@
+﻿﻿@using Shop_Domain.ViewModels
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "ثبت نام";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section MetaTags {
+    <meta content="ثبت نام لوستر شاپ , خرید اینترنتی,سایت فروشگاهی,فروشگاه لوستر شاپ,لوستر شاپ,فروشگاه اینترنتی لوستر شاپ" name="keywords" />
+    <meta content="با ثبت نام در لوستر شاپ خرید های خود را آسان کنید - فروشگاه اینترنتی لوستر شاپ." name="description" />
+    <meta property="og:type" content="register" />
+    <meta property="og:title" content="ثبت نام" />
+    <meta property="og:description" content="فروشگاه اینترنتی لوستر شاپ - ثبت نام 😉" />
+    <meta property="og:image" content="https://gal-apar.ir/assets/images/logo/logo.png" />
+    <meta property="og:url" content="https://gal-apar.ir/assets/images/logo/logo.png" />
+    <meta property="og:site_name" content="لوستر شاپ" />
+    <meta name="twitter:title" content="ثبت نام لوستر شاپ">
+    <meta name="twitter:description" content="بیا آنلاین بخر و آنلاین بفروش 😉">
+    <meta name="twitter:image" content="https://gal-apar.ir/assets/images/logo/logo.png">
+    <link rel="profile" href="https://gal-apar.ir/AboutUs">
+}
+
+<div class="login-register-area pt-75 pb-75">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4"></div>
+
+            <div class="col-md-6">
+                <div class="login-register-wrap login-register-gray-bg">
+                    <div class="login-register-title">
+                        <h1> | ثبت‌نام لوستر شاپ </h1>
+                    </div>
+
+                    <div class="login-register-form">
+                        <form asp-action="Register">
+                            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                            <div class="privacy-policy-wrap">
+                                <p>شماره موبایل را وارد کنید تا کد تایید برای شما ارسال شود.</p>
+                            </div>
+
+                            <div class="login-register-btn login-register-input-style input-style input-style-white">
+                                <p>خوش آمدید!</p>
+                                <input asp-for="PhoneNumber" type="text" style="width: 300px;" placeholder=" لطفا شماره موبایل خود را وارد کنید">
+                                <label><span asp-validation-for="PhoneNumber" class="text-danger"></span></label>
+                                <p></p>
+                                <button type="submit" style="width: 300px;">ورود</button>
+                                <br />
+                                <label><i class="far fa-book"></i> با ورود، شرایط قوانین و حریم‌خصوصی لوستر شاپ را می‌پذیرم</label>
+
+                                <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl">حساب کاربری دارم(ورود‌)‌</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-2"></div>
+        </div>
+    </div>
+</div>

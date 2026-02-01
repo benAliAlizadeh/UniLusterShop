@@ -1,0 +1,272 @@
+﻿﻿@using Shop_Domain.ViewModels
+@model AboutUsViewModel
+@{
+    ViewData["Title"] = "درباره لوستر شاپ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section MetaTags {
+    <meta content="خرید اینترنتی,سایت فروشگاهی,فروشگاه لوستر شاپ,لوستر شاپ,فروشگاه اینترنتی لوستر شاپ" name="keywords" />
+    <meta content="فروشگاه اینترنتی لوستر شاپ یک پلتفرم یرای خرید و فروش بوده تا بتواند در آنلاین کردن کسب و کار ها نقش مفیدی ایفا کند, و به دنبال جذب رضایت خریدار و همچنین فروشنده میباشد." name="description" />
+    <meta property="og:type" content="store" />
+    <meta property="og:title" content="فروشگاه اینترنتی لوستر شاپ" />
+    <meta property="og:description" content="فروشگاه اینترنتی لوستر شاپ یبیا آنلاین بخر و آنلاین بفروش 😉" />
+    <meta property="og:image" content="https://gal-apar.ir/assets/images/logo/logo.png" />
+    <meta property="og:url" content="https://gal-apar.ir/Site/about-us.jpg" />
+    <meta property="og:site_name" content="لوستر شاپ" />
+    <meta name="twitter:title" content="فروشگاه اینترنتی لوستر شاپ">
+    <meta name="twitter:description" content="بیا آنلاین بخر و آنلاین بفروش 😉">
+    <meta name="twitter:image" content="https://gal-apar.ir/Site/about-us.jpg">
+    <link rel="profile" href="https://gal-apar.ir/AboutUs">
+}
+
+<div class="breadcrumb-area breadcrumb-area-padding-2 bg-gray-2">
+    <div class="custom-container">
+        <div class="breadcrumb-content text-center">
+            <ul>
+                <li><a href="/">لوستر شاپ</a></li>
+                <li class="active">درباره لوستر شاپ</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="custom-container ls-section">
+    <div class="row align-items-center">
+        <div class="col-lg-6 mb-25">
+            <div class="ls-card" style="overflow:hidden;">
+                <div style="padding: 18px;">
+                    <div class="ls-hero__badge">
+                        <i class="far fa-heart"></i>
+                        داستانِ پشتِ لوستر شاپ
+                    </div>
+                    <h2 class="ls-hero__title" style="font-size: 28px;">
+                        می‌خوای درباره جون دلت بدونی؟ 😄
+                    </h2>
+                    <p class="ls-hero__subtitle">
+                        @Model.Info.AboutUsShortText
+                    </p>
+
+                    <div class="ls-divider"></div>
+
+                    <div class="ls-card__muted">
+                        @Html.Raw(Model.Info.AboutUsText)
+                    </div>
+
+                    <div class="ls-cta">
+                        <a class="ls-btn ls-btn-primary" href="/Products" title="فروشگاه">
+                            همین الان خرید کن <i class="far fa-long-arrow-left"></i>
+                        </a>
+                        <a class="ls-btn ls-btn-ghost" href="/SellerRegister" title="فروشنده شوید">
+                            همین الان فروشنده شو <i class="far fa-store-alt"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-25">
+            <div class="ls-card" style="overflow:hidden;">
+                <img src="~/Site/@Model.Info.AboutUsImage" alt="@Model.Info.Name" title="@Model.Info.Name" style="width:100%; height:auto; display:block;">
+                <div class="ls-card__pad">
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <div class="ls-stat">
+                                <b class="count">@Model.ProductCount</b>
+                                <span>تنوع کالا</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="ls-stat">
+                                <b class="count">@Model.SelerCount</b>
+                                <span>فروشنده</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="ls-stat">
+                                <b class="count">@Model.UserCount</b>
+                                <span>کاربر</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- shape حفظ شده تا اگر تم استفاده می‌کرد نشکنه -->
+            <div class="mouse-scroll-area-2" id="scene">
+                <div data-depth="0.3" class="layer about-us-shape-1">
+                    <div class="medizin-shape"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ماموریت/چشم‌انداز - با حفظ ساختار قبلی -->
+<div class="mision-area bg-gray-2 pt-65 pb-45">
+    <div class="container">
+        <div class="section-title-2 mb-45">
+            <h2> لوستر شاپ در تلاش برای خرید هرچه راحت تره شما هست 🫀 </h2>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-12 col-sm-6">
+                <div class="medizin-box mb-30 ls-card" data-vivus-hover style="overflow:hidden;">
+                    <div class="icon-box-wrapper ls-card__pad">
+                        <div class="medizin-icon-wrap">
+                            <img class="svgInject" src="assets/images/icon-img/linea-basic-compass.svg" alt="چشم انداز لوستر شاپ" title="لوستر شاپ">
+                        </div>
+                        <div class="icon-box-content">
+                            <div class="title"><h3>چشم انداز ما</h3></div>
+                            <ul>
+                                <li>پذیرش فروشنده ها از سرتاسر کشور</li>
+                                <li>پشتیبانی 24 ساعته</li>
+                                <li>مناسب ترین قیمت ها</li>
+                                <li>تنوع کالا ها</li>
+                                <li>بلاگ های آموزشی و..</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4 col-12 col-sm-6">
+                <div class="medizin-box mb-30 ls-card" data-vivus-hover style="overflow:hidden;">
+                    <div class="icon-box-wrapper ls-card__pad">
+                        <div class="medizin-icon-wrap">
+                            <img class="svgInject" src="assets/images/icon-img/linea-basic-flag2.svg" alt="هدف لوستر شاپ" title="لوستر شاپ">
+                        </div>
+                        <div class="icon-box-content">
+                            <div class="title"><h3>هدف ما</h3></div>
+                            <ul>
+                                <li>جذب اعتماد و علاقه شما :)</li>
+                                <li>خرید آسان و بدون دغدغه</li>
+                                <li>توسعه خدمات آنلاین</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4 col-12 col-sm-6">
+                <div class="medizin-box mb-30 ls-card" data-vivus-hover style="overflow:hidden;">
+                    <div class="icon-box-wrapper ls-card__pad">
+                        <div class="medizin-icon-wrap">
+                            <img class="svgInject" src="assets/images/icon-img/linea-basic-life-buoy.svg" alt="تیم لوستر شاپ" title="لوستر شاپ">
+                        </div>
+                        <div class="icon-box-content">
+                            <div class="title"><h3>تیم ما</h3></div>
+                            <ul>
+                                <li>فروشندگان عزیز</li>
+                                <li>تیم پشتیبانی</li>
+                                <li>من و تو</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* <!-- آمار -->
+<div class="funfact-area pt-70 pb-35">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-3 col-12 col-sm-6">
+                <div class="single-funfact text-center mb-30 ls-card ls-card__pad">
+                    <h2 class="count">@Model.UserCount</h2>
+                    <span>کاربر</span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-12 col-sm-6">
+                <div class="single-funfact text-center mb-30 ls-card ls-card__pad">
+                    <h2 class="count">@Model.SelerCount</h2>
+                    <span>فروشنده</span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-12 col-sm-6">
+                <div class="single-funfact text-center mb-30 ls-card ls-card__pad">
+                    <h2 class="count">@Model.ProductCount</h2>
+                    <span>کالا</span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-12 col-sm-6">
+                <div class="single-funfact text-center mb-30 ls-card ls-card__pad">
+                    <h2 class="count">@Model.BlogCount</h2>
+                    <span>بلاگ</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> *@
+
+<!-- برندها -->
+<div class="brand-logo-area pb-35">
+    <div class="container">
+        <div class="section-title-2 mb-45">
+            <br />
+            <p>لوستر شاپ بهترین برندها را برای شما می‌آورد</p>
+        </div>
+        <div class="row align-items-center">
+            @foreach (var item in Model.Brands)
+            {
+                <div class="custom-col-5">
+                    <div class="single-brand-logo mb-30 ls-card" style="padding: 14px; display:flex; align-items:center; justify-content:center;">
+                        <img src="~/Brand/@item.Picture" alt="@item.Name , لوستر شاپ" title="@item.Name">
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- سوالات متداول (کلاس اسلایدر حفظ شده) -->
+<div class="testimonial-area pt-65 pb-65">
+    <div class="container">
+        <div class="section-title-2 mb-45">
+            <h2>سوالات متداول</h2>
+            <p>برگزیده‌ای از سوالات شما را اینجا آورده‌ایم</p>
+        </div>
+        <div class="testimonial-active-3 nav-style-2-modify-1 dot-style-1 dot-style-1-center dot-style-1-mt1">
+            @foreach (var item in Model.Questions)
+            {
+                <div class="testimonial-plr-1">
+                    <div class="single-testimonial ls-card__pad">
+                        <h4>@item.Text</h4>
+                        <p>@item.Answer</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- نوار تماس پایین (کلاس‌های email/phone/socials حفظ شود) -->
+<div class="contact-area bg-gray-2">
+    <div class="custom-container">
+        <div class="row">
+            <div class="col-xl-3 col-lg-6 col-md-6 col-12 col-sm-6">
+                <div class="single-contact-wrap text-center">
+                    <h4>ارسال لوستر شاپ</h4>
+                    <p>به سراسر کشور</p>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6 col-md-6 col-12 col-sm-6">
+                <div class="single-contact-wrap text-center">
+                    <h4>ایمیل لوستر شاپ</h4>
+                    <p class="email"></p>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6 col-md-6 col-12 col-sm-6">
+                <div class="single-contact-wrap text-center">
+                    <h4>پشتیبانی</h4>
+                    <p class="phone"></p>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6 col-md-6 col-12 col-sm-6">
+                <div class="single-contact-wrap text-center">
+                    <h4>لوستر شاپ با شماست</h4>
+                    <p>هفت روز هفته</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

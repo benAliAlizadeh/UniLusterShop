@@ -1,0 +1,105 @@
+﻿@page
+@model Shop_MVC.Pages.Admin.ProductsModel
+@{
+}
+
+<div class="content-detached content-right">
+    <div class="content-body">
+        <div class="product-shop">
+            <div class="row match-height">
+
+                @foreach (var item in Model.Products)
+                {
+                    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-6">
+                        <div class="card pull-up">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <a asp-page="Edit" asp-route-id="@item.ProductId">
+                                        <div class="product-img d-flex align-items-center">
+                                            <img class="img-fluid mb-1" src="~/ProductImag/@item.Pictures.FirstOrDefault().Name" alt="@item.ProductName">
+                                        </div>
+                                        <h4 class="product-title">@item.ProductName</h4>
+                                        <div class="price-reviews">
+                                            <span class="price-box">
+                                                @switch (item.Discount)
+                                                {
+                                                    case > 0:
+                                                        {
+                                                            <span class="price">@((item.Price-(item.Price * (item.Discount * ((decimal)0.01)))).ToString("#,0")) تومان</span>
+                                                            <span class="old-price">@item.Price.ToString("#,0") تومان</span>
+                                                            break;
+                                                        }
+                                                    default:
+                                                        {
+                                                            <span class="price">@item.Price.ToString("#,0") تومن</span>
+                                                            break;
+                                                        }
+                                                }
+                                            </span>
+                                            <span class="ratings float-right"></span>
+                                        </div>
+                                    </a>
+                                    <div class="product-action d-flex justify-content-around">
+                                        @if (!item.IsActive)
+                                        {
+                                            <a href="#like" data-toggle="tooltip" data-placement="top" title="فعال کردن محصول"><i class="ft-check"></i></a>
+
+                                            <span class="saperator">|</span>
+
+                                        }
+                                        else
+                                        {
+                                            <a href="/product/@item.ProductId" data-toggle="tooltip" data-placement="top" title="بازدید"><i class="ft-eye"></i></a>
+
+                                            <span class="saperator">|</span>
+
+                                        }
+
+                                        <a asp-page="Edit" asp-route-id="@item.ProductId" data-toggle="tooltip" data-placement="top" title="ویرایش"><i class="ft-edit"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="sidebar-detached sidebar-left">
+    <div class="sidebar">
+        <div class="sidebar-content d-none d-lg-block sidebar-shop">
+            <div class="card">
+                <div class="card-body">
+                    <div class="search">
+                        <input id="basic-search" type="text" placeholder="Search here..." class="basic-search">
+                        <i class="ficon ft-search"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="categories-list">
+                        <div class="category-title pb-1">
+                            <h4 class="card-title mb-0">Categories</h4>
+                            <hr>
+                        </div>
+                        <div class="product-cat" id="categories">
+                            <ul class="treeview">
+                                @* <li>
+                                <span>Watches</span>
+                                <ul>
+                                <li><span>Apple Watch</span></li>
+                                <li><span>Fitbit</span></li>
+                                </ul>
+                                </li>*@
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- /Categories List -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

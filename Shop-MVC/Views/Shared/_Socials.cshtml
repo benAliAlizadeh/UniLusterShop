@@ -1,0 +1,7 @@
+﻿@using Shop_Domain.Entities.Public
+@model List<Social>
+
+@foreach (var item in Model)
+{
+    <a aria-label="@item.Name" class="@item.SocialPic" href="@item.Link" title="@item.Name لوستر شاپ"><i class="fab fa-@item.SocialPic" title="@item.Name"></i></a>
+}

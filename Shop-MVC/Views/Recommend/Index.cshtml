@@ -1,0 +1,134 @@
+﻿@using Shop_Domain.ViewModels
+@model CeilingRecommendationViewModel
+
+@{
+    ViewData["Title"] = "پیشنهاد لوستر با عکس سقف";
+}
+
+<div class="custom-container pt-4 pb-4">
+
+    <h2 class="mb-3">پیشنهاد لوستر با عکس سقف</h2>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Message))
+    {
+        <div class="alert alert-warning">@Model.Message</div>
+    }
+
+    <div class="card p-3 mb-4">
+        <form method="post" enctype="multipart/form-data" action="/Recommend">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label class="form-label">عکس سقف یا فضای خالی را آپلود کنید</label>
+                <input name="ceilingPhoto" type="file" class="form-control" accept="image/*" required />
+                <div class="form-text">JPG/PNG/WEBP - حداکثر 5MB</div>
+            </div>
+
+            <button class="btn btn-primary" type="submit">پیشنهاد بده</button>
+        </form>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.UploadedImageDataUrl))
+    {
+        <div class="row mb-4">
+            <div class="col-lg-5 mb-3">
+                <div class="card p-3">
+                    <h5 class="mb-2">عکس آپلود شده</h5>
+                    <img src="@Model.UploadedImageDataUrl" class="img-fluid rounded" />
+                </div>
+            </div>
+            <div class="col-lg-7 mb-3">
+                <div class="card p-3">
+                    <h5 class="mb-2">تحلیل ساده</h5>
+                    <ul class="mb-0">
+                        <li>تم رنگ: <b>@Model.Tone</b></li>
+                        <li>روشنایی: <b>@Model.Brightness.ToString("0.00")</b></li>
+                    </ul>
+                    <div class="mt-2 text-muted" style="font-size: 0.9rem;">
+                        پیشنهادها بر اساس شباهت رنگ/نور عکس سقف به تصاویر محصولات انجام می‌شود.
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (Model.Products != null && Model.Products.Any())
+    {
+        <h4 class="mb-3">لوسترهای پیشنهادی</h4>
+
+        <div class="row">
+            @foreach (var item in Model.Products)
+            {
+                <div class="col-xl-3 col-lg-4 col-md-4 col-12 col-sm-6">
+                    <div class="single-product-wrap mb-50">
+                        <div class="product-img-action-wrap mb-10">
+                            <div class="product-img product-img-zoom">
+                                <a href="/Product/@item.ProductId?product=@item.ProductName" title="@item.ProductName">
+                                    @{
+                                        bool show = true;
+                                    }
+                                    @foreach (var picture in item.Pictures)
+                                    {
+                                        if (show)
+                                        {
+                                            <img class="hover-img" src="~/ProductImag/@picture.Name" alt="@item.PageTitle" title="@item.ProductName">
+                                            show = false;
+                                        }
+                                        else
+                                        {
+                                            <img class="default-img" src="~/ProductImag/@picture.Name" alt="@item.ProductName" title="@item.PageTitle">
+                                        }
+                                    }
+                                </a>
+                            </div>
+                            <div class="product-badges product-badges-position product-badges-mrg">
+                                <span class="red-2">@((item.Discount > 0) ? (item.Discount + "%") : "")</span>
+                            </div>
+                        </div>
+
+                        <div class="product-content-wrap">
+                            <div class="product-category">
+                                <a href="/Product/@item.ProductId?product=@item.ProductName" title="@item.PageTitle">@item.CategoryName</a>
+                            </div>
+                            <h2>
+                                <a href="/Product/@item.ProductId?product=@item.ProductName" title="@item.PageTitle">
+                                    @item.ProductName
+                                </a>
+                            </h2>
+                            <div class="product-price">
+                                @if (item.Discount > 0)
+                                {
+                                    <span class="new-price">@((item.Price - (item.Price * (item.Discount * ((decimal)0.01)))).ToString("#,0")) تومان</span>
+                                    <span class="old-price">@item.Price.ToString("#,0") تومان</span>
+                                }
+                                else
+                                {
+                                    <span>@item.Price.ToString("#,0") تومن</span>
+                                }
+                            </div>
+                            <div class="product-price">
+                                @if (item.Discount > 0)
+                                {
+                                    <span class="new-price">@((item.Price - (item.Price * (item.Discount * ((decimal)0.01)))).ToString("#,0")) تومان</span>
+                                    <span class="old-price">@item.Price.ToString("#,0") تومان</span>
+                                }
+                                else
+                                {
+                                    <span>@item.Price.ToString("#,0") تومن</span>
+                                }
+                            </div>
+                            @if (Model.Scores != null && Model.Scores.ContainsKey(item.ProductId))
+                            {
+                                <div class="text-muted" style="font-size:0.85rem;">
+                                    Score: @Model.Scores[item.ProductId].ToString("0.000")
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+</div>

@@ -1,0 +1,58 @@
+﻿@page
+@model Shop_MVC.Pages.Owner.Socials.IndexModel
+
+<div class="content-detached content-right">
+    <div class="row" id="row-color">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">رسانه ها</h4>
+                    <a class="heading-elements-toggle"><i class="la la-ellipsis-v font-medium-3"></i></a>
+                    <div class="heading-elements">
+                        <ul class="list-inline mb-0">
+                            <li><a data-action="collapse"><i class="ft-minus"></i></a></li>
+                            <li><a data-action="reload"><i class="ft-rotate-cw"></i></a></li>
+                            <li><a data-action="expand"><i class="ft-maximize"></i></a></li>
+                            <li><a data-action="close"><i class="ft-x"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-content collapse show">
+                    <div class="card-body card-dashboard">
+                        <a asp-page="AddOrEdit" type="button" class="btn btn-icon btn-success mr-1 mb-1"><i class="la la-plus"></i></a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>نام</th>
+                                    <th>لوگو</th>
+                                    <th>آدرس</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Socials)
+                                {
+                                    <tr class="bg-blue bg-lighten-5">
+                                        <td>@item.Name</td>
+                                        <td>@item.SocialPic</td>
+                                        <td>@item.Link</td>
+                                        <td>
+                                            <a asp-page="AddOrEdit" asp-route-id="@item.SocialId" type="button" class="btn btn-icon btn-info mr-1 mb-1"><i class="la la-edit"></i></a>
+                                        </td>
+                                        <td>
+                                            <form asp-page-handler="Delete">
+                                                <input name="id" type="hidden" value="@item.SocialId">
+                                                <button type="submit" class="btn btn-icon btn-danger mr-1 mb-1" onclick="return confirm('از حذف مطمعن هستید؟')"><i class="la la-remove"></i></button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

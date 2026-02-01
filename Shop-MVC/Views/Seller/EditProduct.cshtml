@@ -1,0 +1,165 @@
+﻿﻿@using Shop_Domain.ViewModels
+@model EditProductViewModel
+@{
+    ViewData["Title"] = "ویرایش محصول";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="breadcrumb-area breadcrumb-area-padding-2 bg-gray-2">
+    <div class="custom-container">
+        <div class="breadcrumb-content text-center">
+            <ul>
+                <li>
+                    <a href="/SellerManage">پنل </a>
+                </li>
+                <li class="active"> ویرایش کالا </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="terms-of-service-area pt-75 pb-35">
+    <div class="container">
+        <div class="row flex-row-reverse">
+            <div class="col-lg-8">
+                <div class="medizin-common-style-wrap ls-seller-card">
+                    <div class="ls-seller-pad">
+
+                        <div class="contact-from-area contact-from-area-bg padding-20-row-col">
+                            <h3 class="ls-seller-title">📦ویرایش کالا</h3>
+
+                            <form class="contact-form-style p-3" action="/EditProduct" method="post" enctype="multipart/form-data">
+                                <input asp-for="ProductId" type="hidden" />
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="input-style mb-20">
+                                            <input value="@Model.ProductName" placeholder="اسم محصول" type="text" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="input-style mb-20">
+                                            <input asp-for="Made" placeholder="برند" type="text" />
+                                            <span asp-validation-for="Made" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="input-style mb-20">
+                                            <input value="@Model.ShortDescription" placeholder="شرح کوتاه" type="text" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="textarea-style mb-30">
+                                            <textarea placeholder="شرح کلی کالا" disabled>@Model.Description</textarea>
+                                        </div>
+                                    </div>
+
+                                    <div id="Variety" class="border border-warning col-md-12 mb-20">
+                                        @if (Model.HasVariety == "size")
+                                        {
+                                            <div id="SizeVariety">
+                                                <label>🔢 سایز های خود را وارد کنید (بزرگ، کوچیک، 30، 31، ..)</label>
+                                                <input asp-for="Size" type="text" data-role="tagsinput" />
+                                            </div>
+                                        }
+                                        else if (Model.HasVariety == "color")
+                                        {
+                                            <div id="ColorVariety">
+                                                <label>🌈 رنگ های خود را وارد کنید </label>
+                                                <div class="row p-2" id="colors" data-colornum="@Model.colors.Length">
+                                                    @{
+                                                        int i = 1;
+                                                    }
+                                                    @foreach (var item in Model.colors)
+                                                    {
+                                                        <div class="col-2 d-flex align-items-center justify-content-center" id="clr@(i)">
+                                                            <label for="colorInput@(i)" class="color-label" id="colorInputLabel@(i)"></label>
+                                                            <input name="color[]" type="color" class="colorInput" id="colorInput@(i)" data-color="@(i)" value="@item" title="رنگ خود را انتخاب کنید">
+                                                        </div>
+                                                        i++;
+                                                    }
+                                                </div>
+                                                <div class="p-2">
+                                                    <label>تعداد: </label>
+                                                    <a role="button" class="colorAdd text-center">➕ افزودن</a>
+                                                    <a role="button" class="colorRemove text-center">➖ کم کردن</a>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+
+                                    <div class="border border-primary mb-10 row p-2">
+                                        <label>⤴️ انتخاب عکس کالا</label>
+                                        <div class="col-md-3 col-sm-6">
+                                            <label for="up1"><img src="~/ProductImag/@((string.IsNullOrEmpty(Model.Picture1)) ? "download.jpg" : Model.Picture1)" class="img-input" id="img1" /></label><input asp-for="PictureOne" type="file" id="up1" accept="image/*" class="upload-input" />
+                                        </div>
+                                        <div class="col-md-3 col-sm-6" id="pic2">
+                                            <label for="up2"><img src="~/ProductImag/@((string.IsNullOrEmpty(Model.Picture2)) ? "download.jpg" : Model.Picture2)" class="img-input" id="img2" /></label><input asp-for="PictureTwo" type="file" id="up2" accept="image/*" class="upload-input" />
+                                        </div>
+                                        <div class="col-md-3 col-sm-6" id="pic3">
+                                            <label for="up3"><img src="~/ProductImag/@((string.IsNullOrEmpty(Model.Picture3)) ? "download.jpg" : Model.Picture3)" class="img-input" id="img3" /></label><input asp-for="PictureThree" type="file" id="up3" accept="image/*" class="upload-input" />
+                                        </div>
+                                        <div class="col-md-3 col-sm-6" id="pic4">
+                                            <label for="up4"><img src="~/ProductImag/@((string.IsNullOrEmpty(Model.Picture4)) ? "download.jpg" : Model.Picture4)" class="img-input" id="img4" /></label><input asp-for="PictureFour" type="file" id="up4" accept="image/*" class="upload-input" />
+                                        </div>
+                                        <label><span asp-validation-for="PictureOne" class="text-danger"></span></label>
+                                    </div>
+
+                                    <div class="border border-success mb-10 row p-2">
+                                        <label>💷 تایین قیمت و موجودی</label>
+                                        <div class="col-md-6">
+                                            <div class="input-style mb-20">
+                                                <label>قیمت</label>
+                                                <input asp-for="Price" placeholder="قیمت محصول به تومان" type="number" />
+                                                <span asp-validation-for="Price" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="input-style mb-20">
+                                                <label>تعداد</label>
+                                                <input asp-for="QuantityInStock" placeholder="تعداد" type="number" />
+                                                <span asp-validation-for="QuantityInStock" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="input-style mb-20">
+                                                <label>هزینه ارسال</label>
+                                                <input asp-for="ShippingCost" placeholder="هزینه ارسال به تومان" type="number" />
+                                                <span asp-validation-for="ShippingCost" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="input-style mb-20">
+                                                <label>تخفیف</label>
+                                                <input asp-for="Discount" placeholder="تخفیف به درصد" type="number" />
+                                                <span asp-validation-for="Discount" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <button type="submit" class="submit">ویرایش</button>
+                                    </div>
+                                </div>
+                            </form>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <partial name="_SellerHeader" />
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/bootstrap-tagsinput-latest/dist/bootstrap-tagsinput.js"></script>
+    <script src="~/bootstrap-tagsinput-latest/examples/assets/app.js"></script>
+    <script>
+        $(document).on("ready", ".colorInput", function(event) {
+            const colorInputId = event.target.attributes.getNamedItem("data-color").value;
+            $("#colorInputLabel" + colorInputId).css("background-color", event.target.value);
+        });
+    </script>
+}

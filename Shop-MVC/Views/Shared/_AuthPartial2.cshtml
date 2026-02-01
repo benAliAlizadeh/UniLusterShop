@@ -1,0 +1,31 @@
+﻿@if (User.Identity.IsAuthenticated)
+{
+    <div class="single-mobile-header-info">
+        <a asp-controller="Account" asp-action="Manage" title="پنل کاربری لوستر شاپ">سلام @User.Identity.Name!</a>
+    </div>
+    @*@if (User.IsInRole("Admin") || User.IsInRole("Owner"))
+    {
+        <div class="single-mobile-header-info">
+            <a asp-area="Admin" asp-controller="Home" asp-action="Index">مدیریت</a>
+        </div>
+    }
+    else *@
+    if (User.IsInRole("Seller"))
+    {
+        <div class="single-mobile-header-info">
+            <a href="/SellerManage" title="پنل فروشندگی لوستر شاپ">مدیریت کالاها</a>
+        </div>
+    }
+    <div class="single-mobile-header-info">
+        <a asp-controller="Account" asp-action="Logout" asp-route-returnUrl="@Url.Link("/", new {area = ""})" onclick="return confirm('مطمعنی میخوای از حسابت خارج شی؟')" title="خروج از لوستر شاپ">خروج</a>
+    </div>
+}
+else
+{
+    <div class="single-mobile-header-info">
+        <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Link("/", new {area = ""})" title="ورود به لوستر شاپ">ورود</a>
+    </div>
+    <div class="single-mobile-header-info">
+        <a asp-controller="Account" asp-action="Register" asp-route-returnUrl="@Url.Link("/", new {area = ""})" title="ثبت نام در لوستر شاپ">ثبت نام</a>
+    </div>
+}

@@ -1,0 +1,199 @@
+﻿﻿@using Shop_Domain.ViewModels
+@model IEnumerable<ProductViewModel>
+
+<div class="shop-topbar-wrapper">
+    <div class="totall-product">
+        @if (ViewBag.txtCategory != null)
+        {
+            <p>برای @ViewBag.txtCategory ، @ViewBag.txtProductCount محصول در دسترس شما</p>
+        }
+        else if (ViewBag.txtSearch != null)
+        {
+            <p>برای @ViewBag.txtSearch ، @ViewBag.txtProductCount محصول در دسترس شما</p>
+        }
+        else if (ViewBag.txtSeller != null)
+        {
+            <p>@ViewBag.txtProductCount محصول از این فروشنده در دسترس شما</p>
+        }
+        else
+        {
+            <p> <span>@ViewBag.txtProductCount </span> محصول در دسترس شما</p>
+        }
+    </div>
+
+    <div class="sort-by-product-area">
+        @if (ViewBag.txtMaxPrice != null)
+        {
+            <div class="sort-by-product-wrap">
+                <div class="sort-by">
+                    <span><i class="far fa-align-left"></i>مرتب کردن:</span>
+                </div>
+                <div class="sort-by-dropdown-wrap">
+                    <span>از قیمت @ViewBag.txtMinPrice الی @ViewBag.txtMaxPrice</span>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="sort-by-product-wrap">
+                <div class="sort-by">
+                    <span><i class="far fa-align-left"></i>مرتب کردن:</span>
+                </div>
+                <div class="sort-by-dropdown-wrap">
+                    <span>
+                        @switch (ViewBag.SortBy)
+                        {
+                            case "lowtohigh":
+                                {
+                                    <b>قیمت از کم به زیاد</b>
+                                    break;
+                                }
+                            case "hightolow":
+                                {
+                                    <b>قیمت از زیاد به کم</b>
+                                    break;
+                                }
+                            case "New":
+                                {
+                                    <b>جدیدترین</b>
+                                    break;
+                                }
+                            default:
+                                {
+                                    <b>بیشفرض</b>
+                                    break;
+                                }
+                        }
+                        <i class="far fa-angle-down"></i>
+                    </span>
+                </div>
+            </div>
+        }
+
+        <div class="sort-by-dropdown">
+            <ul>
+                @switch (ViewBag.SortBy)
+                {
+                    case "lowtohigh":
+                        {
+                            <li><a class="@((ViewBag.txtSearch != null) ? "ChangeProductsSortS" : ((ViewBag.txtCategoryId != null) ? "ChangeProductsSortC" : ((ViewBag.txtSeller != null) ? "ChangeProductsSortL" : "ChangeProductsSort")))" data-Item="defult" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-Sellerid="@ViewBag.txtSeller">پیش فرض</a></li>
+                            <li><a class="@((ViewBag.txtSearch != null) ? "ChangeProductsSortS" : ((ViewBag.txtCategoryId != null) ? "ChangeProductsSortC" : ((ViewBag.txtSeller != null) ? "ChangeProductsSortL" : "ChangeProductsSort")))" data-Item="New" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-Sellerid="@ViewBag.txtSeller">جدیدترین</a></li>
+                            <li><a class="active @((ViewBag.txtSearch != null) ? "ChangeProductsSortS" : ((ViewBag.txtCategoryId != null) ? "ChangeProductsSortC" : ((ViewBag.txtSeller != null) ? "ChangeProductsSortL" : "ChangeProductsSort")))" data-Item="lowtohigh" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-Sellerid="@ViewBag.txtSeller">قیمت از کم به زیاد</a></li>
+                            <li><a class="@((ViewBag.txtSearch != null) ? "ChangeProductsSortS" : ((ViewBag.txtCategoryId != null) ? "ChangeProductsSortC" : ((ViewBag.txtSeller != null) ? "ChangeProductsSortL" : "ChangeProductsSort")))" data-Item="hightolow" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-Sellerid="@ViewBag.txtSeller">قیمت از زیاد به کم</a></li>
+                            break;
+                        }
+                    case "hightolow":
+                        {
+                            <li><a class="@((ViewBag.txtSearch != null) ? "ChangeProductsSortS" : ((ViewBag.txtCategoryId != null) ? "ChangeProductsSortC" : ((ViewBag.txtSeller != null) ? "ChangeProductsSortL" : "ChangeProductsSort")))" data-Item="defult" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-Sellerid="@ViewBag.txtSeller">پیش فرض</a></li>
+                            <li><a class="@((ViewBag.txtSearch != null) ? "ChangeProductsSortS" : ((ViewBag.txtCategoryId != null) ? "ChangeProductsSortC" : ((ViewBag.txtSeller != null) ? "ChangeProductsSortL" : "ChangeProductsSort")))" data-Item="New" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-Sellerid="@ViewBag.txtSeller">جدیدترین</a></li>
+                            <li><a class="@((ViewBag.txtSearch != null) ? "ChangeProductsSortS" : ((ViewBag.txtCategoryId != null) ? "ChangeProductsSortC" : ((ViewBag.txtSeller != null) ? "ChangeProductsSortL" : "ChangeProductsSort")))" data-Item="lowtohigh" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-Sellerid="@ViewBag.txtSeller">قیمت از کم به زیاد</a></li>
+                            <li><a class="active @((ViewBag.txtSearch != null) ? "ChangeProductsSortS" : ((ViewBag.txtCategoryId != null) ? "ChangeProductsSortC" : ((ViewBag.txtSeller != null) ? "ChangeProductsSortL" : "ChangeProductsSort")))" data-Item="hightolow" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-Sellerid="@ViewBag.txtSeller">قیمت از زیاد به کم</a></li>
+                            break;
+                        }
+                    case "New":
+                        {
+                            <li><a class="@((ViewBag.txtSearch != null) ? "ChangeProductsSortS" : ((ViewBag.txtCategoryId != null) ? "ChangeProductsSortC" : ((ViewBag.txtSeller != null) ? "ChangeProductsSortL" : "ChangeProductsSort")))" data-Item="defult" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-Sellerid="@ViewBag.txtSeller">پیش فرض</a></li>
+                            <li><a class="active @((ViewBag.txtSearch != null) ? "ChangeProductsSortS" : ((ViewBag.txtCategoryId != null) ? "ChangeProductsSortC" : ((ViewBag.txtSeller != null) ? "ChangeProductsSortL" : "ChangeProductsSort")))" data-Item="New" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-Sellerid="@ViewBag.txtSeller">جدیدترین</a></li>
+                            <li><a class="@((ViewBag.txtSearch != null) ? "ChangeProductsSortS" : ((ViewBag.txtCategoryId != null) ? "ChangeProductsSortC" : ((ViewBag.txtSeller != null) ? "ChangeProductsSortL" : "ChangeProductsSort")))" data-Item="lowtohigh" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-Sellerid="@ViewBag.txtSeller">قیمت از کم به زیاد</a></li>
+                            <li><a class="@((ViewBag.txtSearch != null) ? "ChangeProductsSortS" : ((ViewBag.txtCategoryId != null) ? "ChangeProductsSortC" : ((ViewBag.txtSeller != null) ? "ChangeProductsSortL" : "ChangeProductsSort")))" data-Item="hightolow" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-Sellerid="@ViewBag.txtSeller">قیمت از زیاد به کم</a></li>
+                            break;
+                        }
+                    default:
+                        {
+                            <li><a class="active @((ViewBag.txtSearch != null) ? "ChangeProductsSortS" : ((ViewBag.txtCategoryId != null) ? "ChangeProductsSortC" : ((ViewBag.txtSeller != null) ? "ChangeProductsSortL" : "ChangeProductsSort")))" data-Item="defult" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-Sellerid="@ViewBag.txtSeller">پیش فرض</a></li>
+                            <li><a class="@((ViewBag.txtSearch != null) ? "ChangeProductsSortS" : ((ViewBag.txtCategoryId != null) ? "ChangeProductsSortC" : ((ViewBag.txtSeller != null) ? "ChangeProductsSortL" : "ChangeProductsSort")))" data-Item="New" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-Sellerid="@ViewBag.txtSeller">جدیدترین</a></li>
+                            <li><a class="@((ViewBag.txtSearch != null) ? "ChangeProductsSortS" : ((ViewBag.txtCategoryId != null) ? "ChangeProductsSortC" : ((ViewBag.txtSeller != null) ? "ChangeProductsSortL" : "ChangeProductsSort")))" data-Item="lowtohigh" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-Sellerid="@ViewBag.txtSeller">قیمت از کم به زیاد</a></li>
+                            <li><a class="@((ViewBag.txtSearch != null) ? "ChangeProductsSortS" : ((ViewBag.txtCategoryId != null) ? "ChangeProductsSortC" : ((ViewBag.txtSeller != null) ? "ChangeProductsSortL" : "ChangeProductsSort")))" data-Item="hightolow" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-Sellerid="@ViewBag.txtSeller">قیمت از زیاد به کم</a></li>
+                            break;
+                        }
+                }
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="shop-bottom-area" id="Products">
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-xl-3 col-lg-4 col-md-4 col-12 col-sm-6">
+                <div class="single-product-wrap mb-50">
+                    <div class="product-img-action-wrap mb-10">
+                        <div class="product-img product-img-zoom">
+                            <a href="/Product/@item.ProductId?product=@item.ProductName" title="@item.ProductName">
+                                @{
+                                    bool show = true;
+                                }
+                                @foreach (var picture in item.Pictures)
+                                {
+                                    if (show)
+                                    {
+                                        <img class="hover-img" src="~/ProductImag/@picture.Name" alt="@item.PageTitle" title="@item.ProductName">
+                                        show = false;
+                                    }
+                                    else
+                                    {
+                                        <img class="default-img" src="~/ProductImag/@picture.Name" alt="@item.ProductName" title="@item.PageTitle">
+                                    }
+                                }
+                            </a>
+                        </div>
+                        <div class="product-badges product-badges-position product-badges-mrg">
+                            <span class="red-2">  @((item.Discount > 0) ? (item.Discount + "%") : "") </span>
+                        </div>
+                    </div>
+                    <div class="product-content-wrap">
+                        <div class="product-category">
+                            <a href="/Product/@item.ProductId?product=@item.ProductName" title="@item.PageTitle"> @item.CategoryName </a>
+                        </div>
+                        <h2><a href="/Product/@item.ProductId?product=@item.ProductName" title="@item.PageTitle"> @item.ProductName </a></h2>
+                        <div class="product-price">
+                            @switch (item.Discount)
+                            {
+                                case > 0:
+                                    {
+                                        <span class="new-price">@((item.Price - (item.Price * (item.Discount * ((decimal)0.01)))).ToString("#,0")) تومان</span>
+                                        <span class="old-price">@item.Price.ToString("#,0") تومان</span>
+                                        break;
+                                    }
+                                default:
+                                    {
+                                        <span>@item.Price.ToString("#,0") تومن</span>
+                                        break;
+                                    }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="pro-pagination-style text-center mt-55">
+        <ul>
+            @if (ViewBag.PageNum != 1)
+            {
+                <li><a class="previous" href="#"><i class="far fa-angle-double-left"></i></a></li>
+            }
+            @for (int i = 1; i <= ViewBag.PageCount; i++)
+            {
+                if (i == ViewBag.PageNum)
+                {
+                    <li><a href="#top" class="@((ViewBag.txtMaxPrice != null) ? "ChangePageF" : (ViewBag.txtSearch != null) ? "ChangePageS" : (ViewBag.txtCategory != null) ? "ChangePageC" : ((ViewBag.txtSeller != null) ? "ChangePageL" : "ChangePage")) active" data-Id="@i" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-min="@ViewBag.txtMinPrice" data-max="@ViewBag.txtMaxPrice" data-Sellerid="@ViewBag.txtSeller">@i</a></li>
+                }
+                else
+                {
+                    <li><a href="#top" class="@((ViewBag.txtMaxPrice != null) ? "ChangePageF" : (ViewBag.txtSearch != null) ? "ChangePageS" : (ViewBag.txtCategory != null) ? "ChangePageC" : ((ViewBag.txtSeller != null) ? "ChangePageL" : "ChangePage"))" data-Id="@i" data-Search="@ViewBag.txtSearch" data-Categoryid="@ViewBag.txtCategoryId" data-Category="@ViewBag.txtCategory" data-min="@ViewBag.txtMinPrice" data-max="@ViewBag.txtMaxPrice" data-Sellerid="@ViewBag.txtSeller">@i</a></li>
+                }
+            }
+
+            @if (ViewBag.PageNum < ViewBag.PageCount)
+            {
+                <li><a class="next" href="#"><i class="far fa-angle-double-right"></i></a></li>
+            }
+        </ul>
+    </div>
+</div>
+
+<script src="~/assets/js/main.js"></script>
+<script src="~/js/site.js"></script>

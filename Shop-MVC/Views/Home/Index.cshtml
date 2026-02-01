@@ -1,0 +1,312 @@
+﻿﻿@using Shop_Domain.ViewModels
+@model IndexViewModel
+@{
+    ViewData["Title"] = "لوستر شاپ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section MetaTags {
+    <meta content="خرید اینترنتی,سایت فروشگاهی,فروشگاه لوستر شاپ,لوستر شاپ,فروشگاه اینترنتی لوستر شاپ" name="keywords" />
+    <meta content="فروشگاه اینترنتی لوستر شاپ یک پلتفرم یرای خرید و فروش بوده تا بتواند در آنلاین کردن کسب و کار ها نقش مفیدی ایفا کند, و به دنبال جذب رضایت خریدار و همچنین فروشنده میباشد." name="description" />
+    <meta property="og:type" content="store" />
+    <meta property="og:title" content="فروشگاه اینترنتی لوستر شاپ" />
+    <meta property="og:description" content="فروشگاه اینترنتی لوستر شاپ یبیا آنلاین بخر و آنلاین بفروش 😉" />
+    <meta property="og:image" content="https://gal-apar.ir/assets/images/logo/logo.png" />
+    <meta property="og:url" content="https://gal-apar.ir/assets/images/logo/logo.png" />
+    <meta property="og:site_name" content="لوستر شاپ" />
+    <meta name="twitter:title" content="فروشگاه اینترنتی لوستر شاپ">
+    <meta name="twitter:description" content="بیا آنلاین بخر و آنلاین بفروش 😉">
+    <meta name="twitter:image" content="https://gal-apar.ir/assets/images/logo/logo.png">
+    <link rel="profile" href="https://gal-apar.ir/AboutUs">
+}
+
+<div class="custom-container pt-35 pb-20">
+    <div class="ls-hero">
+        <div class="row align-items-center m-0">
+            <div class="col-lg-7 p-0">
+                <div class="ls-hero__inner">
+                    <div class="ls-hero__badge">
+                        <i class="far fa-sparkles"></i>
+                        خرید سریع، ارسال مطمئن، قیمت منصفانه
+                    </div>
+
+                    <h1 class="ls-hero__title">
+                        لوستر شاپ — روشن‌تر از همیشه ✨
+                    </h1>
+
+                    <p class="ls-hero__subtitle">
+                        جدیدترین مدل‌ها و بهترین برندها را یکجا ببین. اگر دنبال خرید مطمئن هستی، از همینجا شروع کن.
+                    </p>
+
+                    <div class="ls-cta">
+                        <a class="ls-btn ls-btn-primary" href="/Products" title="فروشگاه لوستر شاپ">
+                            ورود به فروشگاه <i class="far fa-long-arrow-left"></i>
+                        </a>
+                        <a class="ls-btn ls-btn-ghost" href="/SellerRegister" title="فروشنده شوید">
+                            فروشنده شو <i class="far fa-store-alt"></i>
+                        </a>
+                    </div>
+
+                    <div class="ls-hero__stats">
+                        <div class="ls-stat">
+                            <b>تخفیف‌های روزانه</b>
+                            <span>محصولات دارای تخفیف را همین پایین ببین</span>
+                        </div>
+                        <div class="ls-stat">
+                            <b>دسته‌بندی‌های متنوع</b>
+                            <span>برای هر سلیقه یک انتخاب</span>
+                        </div>
+                        <div class="ls-stat">
+                            <b>برندهای معتبر</b>
+                            <span>خرید با خیال راحت</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5 p-0 d-none d-lg-block">
+                <div style="height:100%; min-height:340px; background:
+                     radial-gradient(700px 300px at 60% 30%, rgba(255,106,0,.25), transparent 55%),
+                     url('/assets/images/slider/hm1-slider-1.jpg') center/cover no-repeat;
+                     border-top-left-radius: 0; border-bottom-left-radius: 0;
+                     border-top-right-radius: 28px; border-bottom-right-radius: 28px;">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- تخفیفات روزانه (کلاس‌های اسلایدر حفظ شده) -->
+<div class="product-area pt-60 pb-70">
+    <div class="custom-container">
+        <div class="product-area-border">
+            <div class="section-title-timer-wrap">
+                <div class="section-title-1">
+                    <h2> تخفیفات روزانه </h2>
+                </div>
+                <div class="timer-style-1">
+                    <span>تخفیفات ویژه لوستر شاپ</span>
+                </div>
+            </div>
+
+            <div class="product-slider-active-1 nav-style-2 product-hm1-mrg">
+                @foreach (var item in Model.ProductsWithDiscount)
+                {
+                    <div class="product-plr-1">
+                        <div class="single-product-wrap">
+                            <div class="product-badges product-badges-mrg">
+                                <span class="discount red">@item.Discount %</span>
+                            </div>
+
+                            <div class="product-img-action-wrap mb-20 mt-25">
+                                <div class="product-img product-img-zoom">
+                                    <a href="/Product/@item.ProductId?product=@item.ProductName" title="@item.ProductName">
+                                        @{
+                                            bool show = true;
+                                        }
+                                        @foreach (var picture in item.Pictures)
+                                        {
+                                            if (show)
+                                            {
+                                                <img class="hover-img" src="~/ProductImag/@picture.Name" alt="@item.PageTitle" title="@item.ProductName">
+                                                show = false;
+                                            }
+                                            else
+                                            {
+                                                <img class="default-img" src="~/ProductImag/@picture.Name" alt="@item.ProductName" title="@item.PageTitle">
+                                            }
+                                        }
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="product-content-wrap">
+                                <div class="product-category">
+                                    <a href="/Product/@item.ProductId?product=@item.ProductName" title="@item.ProductName">@item.CategoryName</a>
+                                </div>
+                                <h2>
+                                    <a href="/Product/@item.ProductId?product=@item.ProductName" title="@item.ProductName">@item.ProductName</a>
+                                </h2>
+                                <div class="product-price">
+                                    @switch (item.Discount)
+                                    {
+                                        case > 0:
+                                            {
+                                                <span class="new-price">@((item.Price - (item.Price * (item.Discount * ((decimal)0.01)))).ToString("#,0")) تومان</span>
+                                                <span class="old-price">@item.Price.ToString("#,0") تومان</span>
+                                                break;
+                                            }
+                                        default:
+                                            {
+                                                <span>@item.Price.ToString("#,0") تومن</span>
+                                                break;
+                                            }
+                                    }
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- دسته بندی ها (کلاس اسلایدر حفظ شده) -->
+<div class="categories-area pb-70">
+    <div class="custom-container">
+        <div class="section-title-1 mb-40">
+            <h2> دسته بندی های لوستر شاپ </h2>
+        </div>
+
+        <div class="categories-slider-1">
+            @foreach (var item in Model.Categories)
+            {
+                <div class="product-plr-1">
+                    <div class="categories-wrap ls-card" style="overflow:hidden;">
+                        @* <div class="categories-img categories-img-zoom">
+                            <a href="/Category/@item.CategoryId?category=@item.Name" title="@item.Name">
+                                <img src="~/CategoryImage/@item.Picture" alt="@item.Name" title="@item.Name">
+                            </a>
+                        </div> *@
+                        <div class="categories-content text-center" style="padding: 14px 10px;">
+                            <h3 style="margin:0;">
+                                <a href="/Category/@item.CategoryId?category=@item.Name" title="@item.Name">@item.Name</a>
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+    </div>
+</div>
+
+<!-- جدیدترین محصولات (کلاس اسلایدر حفظ شده) -->
+<div class="product-area pb-70">
+    <div class="custom-container">
+        <div class="section-title-btn-wrap mb-35">
+            <div class="section-title-1">
+                <h2> جدیدترین های لوستر شاپ </h2>
+            </div>
+            <div class="btn-style-2">
+                <a href="/Products" title="فروشگاه لوستر شاپ">مشاهده تمام محصولات<i class="far fa-long-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <div class="product-slider-active-1 nav-style-2 nav-style-2-modify-2">
+            @foreach (var item in Model.LastedProducts)
+            {
+                <div class="product-plr-1">
+                    <div class="single-product-wrap">
+                        <div class="product-img-action-wrap mb-20">
+                            <div class="product-img product-img-zoom">
+                                <a href="/Product/@item.ProductId?product=@item.ProductName" title="@item.PageTitle">
+                                    @{
+                                        bool show = true;
+                                    }
+                                    @foreach (var picture in item.Pictures)
+                                    {
+                                        if (show)
+                                        {
+                                            <img class="hover-img" src="~/ProductImag/@picture.Name" alt="@item.PageTitle" title="@item.ProductName">
+                                            show = false;
+                                        }
+                                        else
+                                        {
+                                            <img class="default-img" src="~/ProductImag/@picture.Name" alt="@item.ProductName" title="@item.PageTitle">
+                                        }
+                                    }
+                                </a>
+                            </div>
+
+                            <div class="product-badges product-badges-position product-badges-mrg">
+                                <span class="hot yellow">@((item.Discount > 0) ? (item.Discount + "%") : "جدید")</span>
+                            </div>
+                        </div>
+
+                        <div class="product-content-wrap">
+                            <div class="product-category">
+                                <a href="/Product/@item.ProductId?product=@item.ProductName" title="@item.CategoryName , @item.ProductName">@item.CategoryName</a>
+                            </div>
+                            <h2>
+                                <a href="/Product/@item.ProductId?product=@item.ProductName" title="@item.ProductName">@item.ProductName</a>
+                            </h2>
+                            <div class="product-price">
+                                @switch (item.Discount)
+                                {
+                                    case > 0:
+                                        {
+                                            <span class="new-price">@((item.Price - (item.Price * (item.Discount * ((decimal)0.01)))).ToString("#,0")) تومان</span>
+                                            <span class="old-price">@item.Price.ToString("#,0") تومان</span>
+                                            break;
+                                        }
+                                    default:
+                                        {
+                                            <span>@item.Price.ToString("#,0") تومن</span>
+                                            break;
+                                        }
+                                }
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+
+    </div>
+</div>
+
+<!-- برندها -->
+@* <div class="brand-logo-area pb-35">
+    <div class="custom-container">
+        <div class="section-title-1 mb-30">
+            <h2> برند های لوستر شاپ </h2>
+        </div>
+        <div class="row align-items-center">
+            @foreach (var item in Model.Brands)
+            {
+                <div class="col-lg-2 col-md-4 col-6 col-sm-4">
+                    <div class="single-brand-logo mb-30 ls-card" style="padding: 14px; display:flex; align-items:center; justify-content:center;">
+                        <img src="~/Brand/@item.Picture" alt="@item.Name" title="@item.Name , لوستر شاپ">
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div> *@
+
+<!-- نوار اطلاعات تماس (کلاس‌های email/phone حفظ شده چون JS پرشون می‌کنه) -->
+<div class="contact-area bg-gray-2">
+    <div class="custom-container">
+        <div class="row">
+            <div class="col-xl-3 col-lg-6 col-md-6 col-12 col-sm-6">
+                <div class="single-contact-wrap text-center">
+                    <h4>ارسال لوستر شاپ</h4>
+                    <p>به سراسر کشور</p>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6 col-md-6 col-12 col-sm-6">
+                <div class="single-contact-wrap text-center">
+                    <h4>ایمیل لوستر شاپ</h4>
+                    <p class="email"></p>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6 col-md-6 col-12 col-sm-6">
+                <div class="single-contact-wrap text-center">
+                    <h4>پشتیبانی</h4>
+                    <p class="phone"></p>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6 col-md-6 col-12 col-sm-6">
+                <div class="single-contact-wrap text-center">
+                    <h4>لوستر شاپ با شماست</h4>
+                    <p>هفت روز هفته</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

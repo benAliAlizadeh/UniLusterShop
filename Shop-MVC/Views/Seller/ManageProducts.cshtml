@@ -1,0 +1,84 @@
+﻿﻿@using Shop_Domain.Entities.Seller
+@model Seller
+@{
+    ViewData["Title"] = "مدیریت کالا";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="breadcrumb-area breadcrumb-area-padding-2 bg-gray-2">
+    <div class="custom-container">
+        <div class="breadcrumb-content text-center">
+            <ul>
+                <li>
+                    <a href="/SellerManage" title="پنل فروشندگی لوستر شاپ">پنل @Model.StoreName</a>
+                </li>
+                <li class="active"> مدیریت کالا </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="terms-of-service-area pt-75 pb-35">
+    <div class="container">
+        <div class="row flex-row-reverse">
+            <div class="col-lg-8">
+                <div class="medizin-common-style-wrap ls-seller-card">
+                    <div class="medizin-common-paragraph-style ls-seller-pad">
+
+                        <h2 class="ls-seller-title">🏪فروشگاه @Model.StoreName</h2>
+
+                        <a href="/CreateProduct" class="btn btn-outline-success mb-10">ثبت کالای جدید</a>
+
+                        <div class="ls-seller-divider"></div>
+
+                        <div class="myaccount-content">
+                            <div class="myaccount-table table-responsive text-center">
+                                @if (@Model.Products.Count > 0)
+                                {
+                                    <table class="table table-bordered">
+                                        <thead class="thead-light">
+                                            <tr>
+                                                <th>آیدی</th>
+                                                <th>آخرین بروزرسانی</th>
+                                                <th>جمع کل</th>
+                                                <th>عمل</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model.Products.OrderByDescending(c => c.CreatedTime))
+                                            {
+                                                <tr>
+                                                    <td>@item.ProductId</td>
+                                                    <td>@item.UpdateTime.ToPersianDateTime().ToShortDate1String()</td>
+                                                    <td>@item.Price.ToString("#,0") تومان</td>
+                                                    <td>
+                                                        @if (item.IsActive)
+                                                        {
+                                                            <a href="/Product/@(item.ProductId)?product=@(item.ProductName)" class="check-btn sqr-btn "> بازدید |</a>
+                                                            <a href="/EditProduct/@(item.ProductId)" class="check-btn sqr-btn "> ویرایش</a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <p>تایید نشده</p>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                }
+                                else
+                                {
+                                    <p>در حال حاضر کالایی ثبت نکردید </p>
+                                }
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <partial name="_SellerHeader" />
+        </div>
+    </div>
+</div>

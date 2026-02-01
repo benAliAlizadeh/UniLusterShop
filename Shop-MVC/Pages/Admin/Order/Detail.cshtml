@@ -1,0 +1,235 @@
+﻿@page
+@using Shop_Domain.Entities.Users;
+@model Shop_MVC.Pages.Admin.Order.DetailModel
+@{
+}
+
+<style>
+    dt {
+        display: initial;
+        color: darkgoldenrod;
+    }
+</style>
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">
+                    Payment Details
+                </h4>
+            </div>
+            <div class="card-content mt-1">
+
+                @*<div class="ml-2 mb-2">
+
+                    <form method="post">
+
+                        <a class="btn btn-sm btn-primary" href="/admin/payments">Back <i class="ft-log-out"></i></a>
+
+
+                        @if (Model.Order != null)
+                        {
+                            <button asp-page-handler="NowPaymentStatus" asp-route-id="" class="btn btn-sm btn-outline-warning">Update NowPayment Status <i class="la la-sync-alt"></i></button>
+
+
+                            <button asp-page-handler="CancelePayment" asp-route-id="" class="btn btn-sm btn-outline-danger">Change status to Caceled</button>
+
+                            <button asp-page-handler="PendingPayment" asp-route-id="" class="btn btn-sm btn-outline-warning">Change status to Pending</button>
+
+
+                        }
+                    </form>
+
+                </div>
+                <hr />*@
+                @if (Model.Order != null)
+                {
+                    <div class="row">
+                        <div class="col-md-6 col-sm-12">
+                            <dl>
+                                <dt class="col-sm-2 col-md-2 col-lg-2">
+                                    شماره سفارش
+                                </dt>
+                                <dd class="col-sm-10 col-md-10 col-lg-10">
+                                    @Model.Order.Order.OrderId
+                                </dd>
+                                <dt class="col-sm-2 col-md-2 col-lg-2">
+                                    وضعیت
+                                </dt>
+                                <dd class="col-sm-10 col-md-10 col-lg-10">
+                                    @((Model.Order.Order.Status == OrderStatus.Unknown) ? "تایین نشده" : ((Model.Order.Order.Status == OrderStatus.Sent) ? "ارسال شده" : ((Model.Order.Order.Status == OrderStatus.Sending) ? "منتظر ارسال" : "لغو شده")))
+                                </dd>
+                                <dt class="col-sm-2 col-md-2 col-lg-2">
+                                    توضیحات
+                                </dt>
+                                <dd class="col-sm-10 col-md-10 col-lg-10">
+                                    @Model.Order.Order.Message
+                                </dd>
+                                <dt class="col-sm-2 col-md-2 col-lg-2">
+                                    کاربر
+                                </dt>
+                                <dd class="col-sm-10 col-md-10 col-lg-10">
+                                    <a href="">@Model.Order.User.FullName </a>
+                                </dd>
+                                <dt class="col-sm-2 col-md-2 col-lg-2">
+                                    قیمت کل
+                                </dt>
+                                <dd class="col-sm-10 col-md-10 col-lg-10">
+                                    @Model.Order.AllPrice
+                                </dd>
+
+                                <dt class="col-sm-2 col-md-2 col-lg-2">
+                                    تخفیف
+                                </dt>
+                                <dd class="col-sm-10 col-md-10 col-lg-10">
+                                    @((Model.Order.DiscountCode != null) ? Model.Order.DiscountCode.Discount : 0)
+                                </dd>
+
+                                <dt class="col-sm-2 col-md-2 col-lg-2">
+                                    قابل پرداخت
+                                </dt>
+                                <dd class="col-sm-10 col-md-10 col-lg-10">
+                                    @(((Model.Order.DiscountCode != null) ? Model.Order.DiscountCode.Discount : 0) - Model.Order.AllPrice)
+                                </dd>
+
+                                <dt class="col-sm-2 col-md-2 col-lg-2">
+                                    بسته شده
+                                </dt>
+                                <dd class="col-sm-10 col-md-10 col-lg-10">
+                                    @Model.Order.Order.IsFinaly
+                                </dd>
+                                <dt class="col-sm-2 col-xl-2 col-md-2 col-lg-2">
+                                    تاریخ ایجاد
+                                </dt>
+                                <dd class="col-sm-10 col-xl-10 col-md-10 col-lg-10">
+                                    @Model.Order.Order.CreateDate.ToPersianDateTime()
+                                </dd>
+                            </dl>
+                        </div>
+
+                        <div class="col-md-6 col-sm-12">
+                            <dl>
+                                @if (Model.Order.Payment != null)
+                                {
+                                    <dt class="col-sm-2 col-md-2 col-lg-2">
+                                        شماره پرداخت
+                                    </dt>
+                                    <dd class="col-sm-10 col-md-10 col-lg-10">
+                                        @Model.Order.Payment.PaymentIdPayId
+                                    </dd>
+                                    <dt class="col-sm-2 col-xl-2 col-md-2 col-lg-2">
+                                        مبلغ پرداختی
+                                    </dt>
+                                    <dd class="col-sm-10 col-xl-10 col-md-10 col-lg-10">
+                                        @Model.Order.Payment.Amount
+                                    </dd>
+                                    <dt class="col-sm-2 col-xl-2 col-md-2 col-lg-2">
+                                        وضعیت پرداختی
+                                    </dt>
+                                    <dd class="col-sm-10 col-xl-10 col-md-10 col-lg-10">
+                                        کد وضعیت : @Model.Order.Payment.Status <br>
+                                        در مرحله ارسال : @Model.Order.Payment.StatusOnSend <br>
+                                        تایید شده : @Model.Order.Payment.IsVerify <br>
+                                        خطا : @Model.Order.Payment.ErrorCode @Model.Order.Payment.ErrorMessage
+                                    </dd>
+                                    <dt class="col-sm-2 col-xl-2 col-md-2 col-lg-2">
+                                        تاریخ پرداخت
+                                    </dt>
+                                    <dd class="col-sm-10 col-xl-10 col-md-10 col-lg-10">
+                                        ایجاد : @Model.Order.Payment.CreationDate.ToPersianDateTime() <br>
+                                        پرداخت : @Model.Order.Payment.PayDate.ToPersianDateTime() <br>
+                                        تایید : @Model.Order.Payment.VerifyDate.ToPersianDateTime()
+                                    </dd>
+                                    <dt class="col-sm-2 col-xl-2 col-md-2 col-lg-2">
+                                        کد پیگیری
+                                    </dt>
+                                    <dd class="col-sm-10 col-xl-10 col-md-10 col-lg-10">
+                                        TrackId : @Model.Order.Payment.TrackId <br>
+                                        ReportTrackId : @Model.Order.Payment.ReportTrackId
+                                    </dd>
+                                }
+                                <hr />
+                                @if (Model.Order.Address != null)
+                                {
+                                    <dt class="col-sm-2 col-md-2 col-lg-2">
+                                        آدرس
+                                    </dt>
+                                    <dd class="col-sm-10 col-md-10 col-lg-10">
+                                        @Model.Order.Address.Ostan / @Model.Order.Address.City <br> @Model.Order.Address.Postal <br>  واحد :  @Model.Order.Address.Unit / پلاک :  @Model.Order.Address.No <br> کد پستی :  @Model.Order.Address.PostCode
+                                    </dd>
+                                    <dt class="col-sm-2 col-xl-2 col-md-2 col-lg-2">
+                                        تحویل گیرنده
+                                    </dt>
+                                    <dd class="col-sm-10 col-xl-10 col-md-10 col-lg-10">
+                                        @Model.Order.Address.ReceiverFullName / @Model.Order.Address.PhoneNumber / کدملی: @Model.Order.Address.NationalCode
+                                    </dd>
+                                }
+
+                            </dl>
+                        </div>
+                    </div>
+
+                }
+                else
+                {
+                    <strong class="text-danger">Not Found Payment</strong>
+                }
+
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">
+                    Order Details
+                </h4>
+            </div>
+            <div class="card-content mt-1">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">کد محصول</th>
+                            <th scope="col">نام محـ..</th>
+                            <th scope="col">نوع محـ..</th>
+                            <th scope="col">تعداد</th>
+                            <th scope="col">قیمت</th>
+                            <th scope="col">قیمت کل</th>
+                            <th scope="col">فروشنده</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Order.OrderDetails)
+                        {
+                            <tr>
+                                <td scope="row"><a href="/Admin/Product/Edit?id=@item.ProductId">@item.ProductId</a></td>
+                                <td><a href="/product/@item.ProductId">@item.ProductName</a></td>
+                                <td>@item.ProductFeatureTitle : @item.ProductFeatureId</td>
+                                <td>@item.Count موجود در انبار(@item.QuantityInStock)</td>
+                                <td>@item.Price</td>
+                                <td>@item.TotalPrice</td>
+                                <td><a href="/Admin/Seller/Edit?id=@item.SellerId">@item.SellerId</a></td>
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+        $(".accordion a.card-header").on('click', (e) => {
+
+            setTimeout(() => {
+                console.log($(e.target).parent().attr('class'))
+
+                $(e.target).parent().removeClass('collapse')
+
+                console.log($(e.target).parent().attr('class'))
+            }, 600)
+        });
+    </script>
+}

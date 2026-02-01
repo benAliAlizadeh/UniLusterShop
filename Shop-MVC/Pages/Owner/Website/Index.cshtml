@@ -1,0 +1,71 @@
+﻿@page
+@model Shop_MVC.Pages.Owner.Website.IndexModel
+@{
+}
+<div class="content-detached content-right">
+    <div class="content-body">
+        <div class="shopping-cart">
+            <div class="tab-content pt-1">
+                <div class="tab-pane active" id="checkout-tab" aria-expanded="true" role="tablist" aria-labelledby="checkout">
+                    <div class="row">
+                        <div class="col-md-4 order-md-2 mb-4">
+                        </div>
+                        <div class="col-md-8 order-md-1">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4 class="card-title">اطلاعات وب</h4>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-body">
+                                        <form class="needs-validation" novalidate="" method="post" enctype="multipart/form-data">
+                                            <div class="row">
+                                                <div class="col-md-12 mb-3">
+                                                    <label for="firstName">نام وبسایت</label>
+                                                    <input asp-for="WebInfo.Name" type="text" class="form-control" id="firstName">
+                                                    <div class="invalid-feedback">
+                                                        Valid first name is required.
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label>ایمیل</label>
+                                                <input asp-for="WebInfo.Email" type="email" class="form-control">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label>شماره موبایل</label>
+                                                <input asp-for="WebInfo.PhoneNumber" type="text" class="form-control">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label>شماره موبایل 2</label>
+                                                <input asp-for="WebInfo.PhoneNumber2" type="text" class="form-control">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label>آدرس</label>
+                                                <input asp-for="WebInfo.Address" type="text" class="form-control">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label>درباره ما</label>
+                                                <textarea asp-for="WebInfo.AboutUsText" type="text" class="form-control"></textarea>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label>درباره ما کوتاه</label>
+                                                <input asp-for="WebInfo.AboutUsShortText" type="text" class="form-control">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label>لوکیشن</label>
+                                                <input asp-for="WebInfo.Location" type="text" class="form-control">
+                                            </div>
+
+                                            <button class="btn btn-info btn-lg waves-effect waves-light" type="submit">ادیت</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

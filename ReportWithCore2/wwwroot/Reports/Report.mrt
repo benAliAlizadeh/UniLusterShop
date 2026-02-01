@@ -1,0 +1,1021 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<StiSerializer version="1.02" type="Net" application="StiReport">
+  <Dictionary Ref="1" type="Dictionary" isKey="true">
+    <BusinessObjects isList="true" count="0" />
+    <Databases isList="true" count="0" />
+    <DataSources isList="true" count="2">
+      <order Ref="2" type="DataTableSource" isKey="true">
+        <Alias>order</Alias>
+        <Columns isList="true" count="12">
+          <value>FullName,System.String</value>
+          <value>Number,System.String</value>
+          <value>Receiver,System.String</value>
+          <value>Address,System.String</value>
+          <value>OrderId,System.Int32</value>
+          <value>DateTime,System.TimeSpan</value>
+          <value>TrackId,System.String</value>
+          <value>Seler,System.String</value>
+          <value>Description,System.String</value>
+          <value>Discont,System.Decimal</value>
+          <value>AllPrice,System.Decimal</value>
+          <value>FullPrice,System.Decimal</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Name>order</Name>
+        <NameInSource>order</NameInSource>
+      </order>
+      <orderDetail Ref="3" type="DataTableSource" isKey="true">
+        <Alias>orderDetail</Alias>
+        <Columns isList="true" count="4">
+          <value>ProductId,System.Int32</value>
+          <value>ProductName,System.String</value>
+          <value>Count,System.Int32</value>
+          <value>Price,System.Decimal</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Name>orderDetail</Name>
+        <NameInSource>orderDetail</NameInSource>
+      </orderDetail>
+    </DataSources>
+    <Relations isList="true" count="0" />
+    <Report isRef="0" />
+    <Resources isList="true" count="0" />
+    <Variables isList="true" count="0" />
+  </Dictionary>
+  <EngineVersion>EngineV2</EngineVersion>
+  <GlobalizationStrings isList="true" count="0" />
+  <Key>111d31c310784625875bad3c161ea399</Key>
+  <MetaTags isList="true" count="0" />
+  <Pages isList="true" count="1">
+    <Page1 Ref="4" type="Page" isKey="true">
+      <Border>None;Black;2;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="12">
+        <Text21 Ref="5" type="Text" isKey="true">
+          <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>3.4,5.6,3.1,0.3</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Font>B Nazanin,11</Font>
+          <Guid>de08d8a7bdaf470da15866c340cd9b08</Guid>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text21</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+          <Text>{order.Seler}</Text>
+          <TextBrush>Black</TextBrush>
+          <Type>DataColumn</Type>
+          <VertAlignment>Center</VertAlignment>
+        </Text21>
+        <Text20 Ref="6" type="Text" isKey="true">
+          <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>6.6,5.6,0.8,0.3</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Font>B Nazanin,11</Font>
+          <Guid>5a5caa61c3aa464180ade247a717fdad</Guid>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text20</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+          <Text> : فروشنده</Text>
+          <TextBrush>Black</TextBrush>
+          <Type>Expression</Type>
+          <VertAlignment>Center</VertAlignment>
+        </Text20>
+        <Text18 Ref="7" type="Text" isKey="true">
+          <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>6.6,5.2,0.8,0.3</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Font>B Nazanin,11</Font>
+          <Guid>f70c17bea56d4773999af2929ce079db</Guid>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text18</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+          <Text> : توضیحات</Text>
+          <TextBrush>Black</TextBrush>
+          <Type>Expression</Type>
+          <VertAlignment>Center</VertAlignment>
+        </Text18>
+        <Text19 Ref="8" type="Text" isKey="true">
+          <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>3.4,5.2,3.1,0.3</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Font>B Nazanin,11</Font>
+          <Guid>631e3e1810304fbfafa19de33225f0c8</Guid>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text19</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+          <Text>{order.Description}</Text>
+          <TextBrush>Black</TextBrush>
+          <Type>DataColumn</Type>
+          <VertAlignment>Center</VertAlignment>
+        </Text19>
+        <Text22 Ref="9" type="Text" isKey="true">
+          <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>5,4.3,1.5,0.3</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Font>B Nazanin,11</Font>
+          <Guid>7d06b460b60543d5b1f3a3565202f9bb</Guid>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text22</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+          <Text>{order.Discont}</Text>
+          <TextBrush>Black</TextBrush>
+          <Type>DataColumn</Type>
+          <VertAlignment>Center</VertAlignment>
+        </Text22>
+        <Text23 Ref="10" type="Text" isKey="true">
+          <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>6.6,4.3,0.8,0.3</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Font>B Nazanin,11</Font>
+          <Guid>6a183e34277d4405bce79cab7155c3c3</Guid>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text23</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+          <Text> : تخفیف</Text>
+          <TextBrush>Black</TextBrush>
+          <Type>Expression</Type>
+          <VertAlignment>Center</VertAlignment>
+        </Text23>
+        <Text24 Ref="11" type="Text" isKey="true">
+          <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>6.6,4,0.8,0.3</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Font>B Nazanin,11</Font>
+          <Guid>111054d274644d64970c5a69029ba335</Guid>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text24</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+          <Text> : قیمت کل</Text>
+          <TextBrush>Black</TextBrush>
+          <Type>Expression</Type>
+          <VertAlignment>Center</VertAlignment>
+        </Text24>
+        <Text25 Ref="12" type="Text" isKey="true">
+          <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>5,4,1.5,0.3</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Font>B Nazanin,11</Font>
+          <Guid>e5eed89a918e4707a39163e10b930bf2</Guid>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text25</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+          <Text>{order.AllPrice}</Text>
+          <TextBrush>Black</TextBrush>
+          <Type>DataColumn</Type>
+          <VertAlignment>Center</VertAlignment>
+        </Text25>
+        <Text26 Ref="13" type="Text" isKey="true">
+          <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>5,4.7,1.5,0.3</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Font>B Nazanin,11</Font>
+          <Guid>5bf9828c7eaf42898ce2c77bc4bad711</Guid>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text26</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+          <Text>{order.FullPrice}</Text>
+          <TextBrush>Black</TextBrush>
+          <Type>DataColumn</Type>
+          <VertAlignment>Center</VertAlignment>
+        </Text26>
+        <Text27 Ref="14" type="Text" isKey="true">
+          <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>6.6,4.7,0.8,0.3</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Font>B Nazanin,11</Font>
+          <Guid>a49300b1417743e5b698de0d17710c05</Guid>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text27</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+          <Text> : قابل پرداخت</Text>
+          <TextBrush>Black</TextBrush>
+          <Type>Expression</Type>
+          <VertAlignment>Center</VertAlignment>
+        </Text27>
+        <HeaderBand1 Ref="15" type="HeaderBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,0.2,7.72,2.8</ClientRectangle>
+          <Components isList="true" count="18">
+            <Text1 Ref="16" type="Text" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>4,0.8,0.9,0.4</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Nazanin,15</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text1</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <Text>فاکتور فروش</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text1>
+            <Text2 Ref="17" type="Text" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>3,0.9,0.9,0.4</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Nazanin,15</Font>
+              <Guid>07c372674825451b91c8b8a92d7cbb67</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text2</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text2>
+            <Text3 Ref="18" type="Text" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>6.6,1.3,0.8,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Nazanin,11</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text3</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <Text> : صورت حساب</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text3>
+            <Text9 Ref="19" type="Text" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.8,1.4,0.8,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Nazanin,11</Font>
+              <Guid>50b54f01e8a94f5b80129d7f2a3f5e9e</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text9</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <Text> : شماره فاکتور</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text9>
+            <Text7 Ref="20" type="Text" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>4.6,0.1,2.1,0.5</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Nazanin,17</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text7</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <Text>پرداخت با موفقیت انجام شد</Text>
+              <TextBrush>[0:176:80]</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text7>
+            <Text8 Ref="21" type="Text" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>3.6,0.2,0.8,0.4</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Nazanin,12</Font>
+              <Guid>122b22bbc9fb4c46aa74c6108ab08fd4</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text8</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <Text> : کد رهگیری</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text8>
+            <Text4 Ref="22" type="Text" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>6.6,1.6,0.8,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Nazanin,11</Font>
+              <Guid>bb7b4b24d0d341d09aea531511cddb41</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text4</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <Text> : شماره همراه</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text4>
+            <Text5 Ref="23" type="Text" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>6.6,2,0.8,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Nazanin,11</Font>
+              <Guid>db9c6a21d8d44ca2bbc5417beeecf9c9</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text5</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <Text> : تحویل گیرنده</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text5>
+            <Text6 Ref="24" type="Text" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>6.6,2.4,0.8,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Nazanin,11</Font>
+              <Guid>2e7a5a8653834fbcba9224656e9c0032</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text6</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <Text> : آدرس</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text6>
+            <Text10 Ref="25" type="Text" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.8,1.8,0.8,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Nazanin,11</Font>
+              <Guid>17c70f01f1064690934970ec2654c92d</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text10</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <Text> : تاریخ</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text10>
+            <Image1 Ref="26" type="Image" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.1,0.1,1.1,0.6</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <HorAlignment>Right</HorAlignment>
+              <ImageBytes>iVBORw0KGgoAAAANSUhEUgAAAQwAAABPCAYAAAAeN/vlAAAACXBIWXMAAAsTAAALEwEAmpwYAAAM
+f2lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0w
+TXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRh
+LyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNi4wLWMwMDUgNzkuMTY0NTkwLCAyMDIwLzEyLzA5
+LTExOjU3OjQ0ICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3Jn
+LzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0i
+IiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRw
+Oi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMu
+YWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNv
+bS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9z
+VHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFw
+LzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9w
+IDIyLjEgKFdpbmRvd3MpIiB4bXA6Q3JlYXRlRGF0ZT0iMjAyMi0wNy0xMlQxMzo0NDowMiswNDoz
+MCIgeG1wOk1vZGlmeURhdGU9IjIwMjItMDctMTJUMTQ6MDU6MjkrMDQ6MzAiIHhtcDpNZXRhZGF0
+YURhdGU9IjIwMjItMDctMTJUMTQ6MDU6MjkrMDQ6MzAiIGRjOmZvcm1hdD0iaW1hZ2UvcG5nIiBw
+aG90b3Nob3A6Q29sb3JNb2RlPSIzIiBwaG90b3Nob3A6SUNDUHJvZmlsZT0ic1JHQiBJRUM2MTk2
+Ni0yLjEiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6YTUwNGI0YTEtNWI1MC00NTRlLWI5OTUt
+ODkzZGYzZTA0Y2NmIiB4bXBNTTpEb2N1bWVudElEPSJhZG9iZTpkb2NpZDpwaG90b3Nob3A6MjUz
+N2EzZjMtNWIyYi1hYTQ4LWE3ZDAtYzJiMzYyZmJlMDE2IiB4bXBNTTpPcmlnaW5hbERvY3VtZW50
+SUQ9InhtcC5kaWQ6ZmZhOTMxMGEtYzU3OC04NDQ0LTlmNGYtZWJiMGZjMmRkMDQzIj4gPHBob3Rv
+c2hvcDpEb2N1bWVudEFuY2VzdG9ycz4gPHJkZjpCYWc+IDxyZGY6bGk+eG1wLmRpZDphNTNmMWI3
+Yy1iM2JjLWU2NDAtYTFlYS1kOWUzODUwOTE2MzM8L3JkZjpsaT4gPC9yZGY6QmFnPiA8L3Bob3Rv
+c2hvcDpEb2N1bWVudEFuY2VzdG9ycz4gPHhtcE1NOkhpc3Rvcnk+IDxyZGY6U2VxPiA8cmRmOmxp
+IHN0RXZ0OmFjdGlvbj0iY3JlYXRlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDpmZmE5MzEw
+YS1jNTc4LTg0NDQtOWY0Zi1lYmIwZmMyZGQwNDMiIHN0RXZ0OndoZW49IjIwMjItMDctMTJUMTM6
+NDQ6MDIrMDQ6MzAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMi4xIChX
+aW5kb3dzKSIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9
+InhtcC5paWQ6MThhNjA3OWEtYzJiOS00ZDRjLWEzMGEtYjcyMjRkNzA0MGQ2IiBzdEV2dDp3aGVu
+PSIyMDIyLTA3LTEyVDEzOjQ2OjEzKzA0OjMwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQ
+aG90b3Nob3AgMjIuMSAoV2luZG93cykiIHN0RXZ0OmNoYW5nZWQ9Ii8iLz4gPHJkZjpsaSBzdEV2
+dDphY3Rpb249InNhdmVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjM2N2I5ZTVmLTM2ODIt
+ZjI0Ny1iYTU4LWI2Y2FlNzU1YzhiNiIgc3RFdnQ6d2hlbj0iMjAyMi0wNy0xMlQxNDowNDo1Misw
+NDozMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIyLjEgKFdpbmRvd3Mp
+IiBzdEV2dDpjaGFuZ2VkPSIvIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJjb252ZXJ0ZWQiIHN0
+RXZ0OnBhcmFtZXRlcnM9ImZyb20gaW1hZ2UvcG5nIHRvIGFwcGxpY2F0aW9uL3ZuZC5hZG9iZS5w
+aG90b3Nob3AiLz4gPHJkZjpsaSBzdEV2dDphY3Rpb249ImRlcml2ZWQiIHN0RXZ0OnBhcmFtZXRl
+cnM9ImNvbnZlcnRlZCBmcm9tIGltYWdlL3BuZyB0byBhcHBsaWNhdGlvbi92bmQuYWRvYmUucGhv
+dG9zaG9wIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0i
+eG1wLmlpZDplOTQ2ZTZhZS03OGVkLWJmNDEtOTViYS01OGI4Yjk3ODE2YTUiIHN0RXZ0OndoZW49
+IjIwMjItMDctMTJUMTQ6MDQ6NTIrMDQ6MzAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBo
+b3Rvc2hvcCAyMi4xIChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8cmRmOmxpIHN0RXZ0
+OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6NGI1NWY4ZDktNjJjYy0w
+ZTQwLTlkNzgtZTgxZTJjMjkxMzVmIiBzdEV2dDp3aGVuPSIyMDIyLTA3LTEyVDE0OjA1OjI5KzA0
+OjMwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjIuMSAoV2luZG93cyki
+IHN0RXZ0OmNoYW5nZWQ9Ii8iLz4gPHJkZjpsaSBzdEV2dDphY3Rpb249ImNvbnZlcnRlZCIgc3RF
+dnQ6cGFyYW1ldGVycz0iZnJvbSBhcHBsaWNhdGlvbi92bmQuYWRvYmUucGhvdG9zaG9wIHRvIGlt
+YWdlL3BuZyIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iZGVyaXZlZCIgc3RFdnQ6cGFyYW1ldGVy
+cz0iY29udmVydGVkIGZyb20gYXBwbGljYXRpb24vdm5kLmFkb2JlLnBob3Rvc2hvcCB0byBpbWFn
+ZS9wbmciLz4gPHJkZjpsaSBzdEV2dDphY3Rpb249InNhdmVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4
+bXAuaWlkOmE1MDRiNGExLTViNTAtNDU0ZS1iOTk1LTg5M2RmM2UwNGNjZiIgc3RFdnQ6d2hlbj0i
+MjAyMi0wNy0xMlQxNDowNToyOSswNDozMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhv
+dG9zaG9wIDIyLjEgKFdpbmRvd3MpIiBzdEV2dDpjaGFuZ2VkPSIvIi8+IDwvcmRmOlNlcT4gPC94
+bXBNTTpIaXN0b3J5PiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlp
+ZDo0YjU1ZjhkOS02MmNjLTBlNDAtOWQ3OC1lODFlMmMyOTEzNWYiIHN0UmVmOmRvY3VtZW50SUQ9
+InhtcC5kaWQ6ZTk0NmU2YWUtNzhlZC1iZjQxLTk1YmEtNThiOGI5NzgxNmE1IiBzdFJlZjpvcmln
+aW5hbERvY3VtZW50SUQ9InhtcC5kaWQ6ZmZhOTMxMGEtYzU3OC04NDQ0LTlmNGYtZWJiMGZjMmRk
+MDQzIi8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNr
+ZXQgZW5kPSJyIj8+TtINSQAAQCpJREFUeJztnXecFEX6/99V3T15c4DdJUsSJChgVhQj5ohZOb0z
+np5nOL0zZ79nOOMF9cwZs5gxg6KAIoKAIDlszmFmurvq90fPbGIXdpfFcL/98Gq6p6e7uqa369NP
+PVForelBD3rQg45A/tId6EEPevDbQQ9h9KAHPegwegijBz3oQYdh/tId6MHPA8dxsG27cR2Px9tc
+x2KxTdbxeBy7oZbK0CA25k0iFoUGGxociLvedtxt+hxttY45YCtvO7koBbiASiy62TqpVmtPvSba
+WDdf8NrKyoBDxkHm9rDkMXjv2i3fp3672ex9ZR0lxYp9BhqcMSGFuIvfUURsV/vjCtdxqYy5OrZ0
+g+DdhQa1Vhnroj9iCt8m7SkUqaRQwCCyM01SU6M4Limu1hOqauoHNtiuHQqnL3JdOb82Wu/W2y7h
+VJNl71jM/W9oi/3d4Qg46hHY+D18F4S5u8EZwONb/qldQg9hbANorVsM0Hg83rhuPTjbGqC2bRON
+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</ImageBytes>
+              <Margins>0,0,0,0</Margins>
+              <Name>Image1</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <Stretch>True</Stretch>
+              <VertAlignment>Center</VertAlignment>
+            </Image1>
+            <Text11 Ref="27" type="Text" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>5.2,1.3,1.3,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Nazanin,11</Font>
+              <Guid>9d787e524f304a22a9421c29e0cc5f62</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text11</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <Text>{order.FullName}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text11>
+            <Text12 Ref="28" type="Text" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>5.2,1.6,1.3,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Nazanin,11</Font>
+              <Guid>cab8ceb3bbb8462f9efdadd062c5520a</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text12</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <Text>{order.Number}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text12>
+            <Text13 Ref="29" type="Text" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>3.7,2,2.8,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Nazanin,11</Font>
+              <Guid>f4bd1b78ec7a4ee4aaa2d75f0691326b</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text13</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <Text>{order.Receiver}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text13>
+            <Text14 Ref="30" type="Text" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>2.5,2.4,4,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Nazanin,11</Font>
+              <Guid>46e75183d7a34eefb110568defb19f0e</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text14</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <Text>{order.Address}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text14>
+            <Text15 Ref="31" type="Text" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.6,1.4,1.1,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Nazanin,11</Font>
+              <Guid>3c670abc4ce64a49b0c364ba28233e44</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text15</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <Text>{order.OrderId}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text15>
+            <Text16 Ref="32" type="Text" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.6,1.8,1.1,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Nazanin,11</Font>
+              <Guid>d2aee21b792145e284aba2a0e56eaaf4</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text16</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <Text>{order.DateTime}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text16>
+            <Text17 Ref="33" type="Text" isKey="true">
+              <Border>Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.3,0.3,2.2,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Nazanin,10</Font>
+              <Guid>5feb185790b544608fad2f1e48cadb7d</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text17</Name>
+              <Page isRef="4" />
+              <Parent isRef="15" />
+              <Text>{order.TrackId}</Text>
+              <TextBrush>[0:32:96]</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text17>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Name>HeaderBand1</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+        </HeaderBand1>
+        <TableorderDetail Ref="34" type="Stimulsoft.Report.Components.Table.StiTable" isKey="true">
+          <Brush>Transparent</Brush>
+          <BusinessObjectGuid isNull="true" />
+          <ClientRectangle>0,3.4,7.72,0.3</ClientRectangle>
+          <ColumnCount>4</ColumnCount>
+          <Components isList="true" count="4">
+            <TableorderDetail_Cell1 Ref="35" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>0,0,2,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>0</ID>
+              <JoinCells isList="true" count="0" />
+              <Margins>0,0,0,0</Margins>
+              <Name>TableorderDetail_Cell1</Name>
+              <Page isRef="4" />
+              <Parent isRef="34" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{orderDetail.Price}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </TableorderDetail_Cell1>
+            <TableorderDetail_Cell2 Ref="36" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>2,0,1.9,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>1</ID>
+              <JoinCells isList="true" count="0" />
+              <Margins>0,0,0,0</Margins>
+              <Name>TableorderDetail_Cell2</Name>
+              <Page isRef="4" />
+              <Parent isRef="34" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{orderDetail.Count}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </TableorderDetail_Cell2>
+            <TableorderDetail_Cell3 Ref="37" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>3.9,0,1.9,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>2</ID>
+              <JoinCells isList="true" count="0" />
+              <Margins>0,0,0,0</Margins>
+              <Name>TableorderDetail_Cell3</Name>
+              <Page isRef="4" />
+              <Parent isRef="34" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{orderDetail.ProductName}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </TableorderDetail_Cell3>
+            <TableorderDetail_Cell4 Ref="38" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>5.8,0,1.92,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>3</ID>
+              <JoinCells isList="true" count="0" />
+              <Margins>0,0,0,0</Margins>
+              <Name>TableorderDetail_Cell4</Name>
+              <Page isRef="4" />
+              <Parent isRef="34" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{orderDetail.ProductId}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </TableorderDetail_Cell4>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <DataSourceName>orderDetail</DataSourceName>
+          <Filters isList="true" count="0" />
+          <MinHeight>0.1</MinHeight>
+          <Name>TableorderDetail</Name>
+          <NumberID>4</NumberID>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+          <RowCount>1</RowCount>
+          <Sort isList="true" count="0" />
+        </TableorderDetail>
+      </Components>
+      <Conditions isList="true" count="0" />
+      <Guid>38e4af01741e4254b5341b259171b1a5</Guid>
+      <Margins>0.39,0.39,0.39,0.39</Margins>
+      <Name>Page1</Name>
+      <PageHeight>11</PageHeight>
+      <PageWidth>8.5</PageWidth>
+      <PaperSize>Letter</PaperSize>
+      <Report isRef="0" />
+    </Page1>
+  </Pages>
+  <ReferencedAssemblies isList="true" count="8">
+    <value>System.Dll</value>
+    <value>System.Drawing.Dll</value>
+    <value>System.Windows.Forms.Dll</value>
+    <value>System.Data.Dll</value>
+    <value>System.Xml.Dll</value>
+    <value>Stimulsoft.Controls.Dll</value>
+    <value>Stimulsoft.Base.Dll</value>
+    <value>Stimulsoft.Report.Dll</value>
+  </ReferencedAssemblies>
+  <ReportAlias>Report</ReportAlias>
+  <ReportChanged>7/14/2022 8:17:50 PM</ReportChanged>
+  <ReportCreated>6/21/2022 6:42:00 PM</ReportCreated>
+  <ReportFile>C:\Users\Ali\Pictures\Report.mrt</ReportFile>
+  <ReportGuid>2eb7ee0189894601b98f94f2eb4fab56</ReportGuid>
+  <ReportName>Report</ReportName>
+  <ReportUnit>Inches</ReportUnit>
+  <ReportVersion>2019.2.1.0</ReportVersion>
+  <Script>using System;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Data;
+using Stimulsoft.Controls;
+using Stimulsoft.Base.Drawing;
+using Stimulsoft.Report;
+using Stimulsoft.Report.Dialogs;
+using Stimulsoft.Report.Components;
+
+namespace Reports
+{
+    public class Report : Stimulsoft.Report.StiReport
+    {
+        public Report()        {
+            this.InitializeComponent();
+        }
+
+        #region StiReport Designer generated code - do not modify
+		#endregion StiReport Designer generated code - do not modify
+    }
+}
+</Script>
+  <ScriptLanguage>CSharp</ScriptLanguage>
+  <Styles isList="true" count="0" />
+</StiSerializer>

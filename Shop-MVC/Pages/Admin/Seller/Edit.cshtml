@@ -1,0 +1,162 @@
+﻿@page
+@model Shop_MVC.Pages.Admin.Seller.EditModel
+@{
+}
+<div class="content-detached">
+    <div class="content-body">
+        <div class="">
+            <div class="card" style="height: 2000.56px;">
+                <div class="card-header">
+                    <h4 class="card-title" id="basic-layout-colored-form-control">@Model.Seller.StoreName</h4>
+                    <a class="heading-elements-toggle"><i class="la la-ellipsis-v font-medium-3"></i></a>
+                    <div class="heading-elements">
+                        <ul class="list-inline mb-0">
+                            <li><a data-action="collapse"><i class="ft-minus"></i></a></li>
+                            <li><a data-action="reload"><i class="ft-rotate-cw"></i></a></li>
+                            <li><a data-action="expand"><i class="ft-maximize"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-content collapse show">
+                    <div class="card-body">
+
+                        <form class="form" method="post" enctype="multipart/form-data">
+                            <input type="hidden" asp-for="Seller.SellerId" />
+                            <div class="form-body">
+                                <h4 class="form-section"><i class="la la-eye"></i> اطلاعات کلی</h4>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>کد فروشگاه : @Model.Seller.SellerId</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>تاریخ شروع فروشندگی : @Model.Seller.StoreCreatedTime.ToPersianDateTime()</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>نام فروشگاه</label>
+                                            <input asp-for="Seller.StoreName" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="Seller.StoreName" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>وضعیت</label>
+                                            <input asp-for="Seller.IsActive" type="checkbox" class="form-control border-primary">
+                                            <span asp-validation-for="Seller.IsActive" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>توضیحات</label>
+                                            <input asp-for="Seller.StoreDescription" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="Seller.StoreDescription" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>آدرس</label>
+                                            <input asp-for="Seller.StoreAddress" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="Seller.StoreAddress" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>کد ملی</label>
+                                            <input asp-for="Seller.NationalCode" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="Seller.NationalCode" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>شماره شبا</label>
+                                            <input asp-for="Seller.ShabaNumber" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="Seller.ShabaNumber" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h4 class="form-section">💸وضعیت مالی</h4>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>فروش</label>
+                                            <input asp-for="Seller.Price" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="Seller.Price" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>دریافت شده</label>
+                                            <input asp-for="Seller.GivePrice" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="Seller.GivePrice" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <p>بدهی سایت : @((Model.Seller.Price - Model.Seller.GivePrice).ToString("#,0")) تومان</p>
+                                </div>
+
+                                <h4 class="form-section">🖋️قرارداد</h4>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>شماره قرارداد</label>
+                                            <input asp-for="Seller.ContractNumber" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="Seller.ContractNumber" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>تاریخ شروع قرارداد</label>
+                                            <input asp-for="Seller.ContractStartDate" type="date" class="form-control border-primary">
+                                            <span asp-validation-for="Seller.ContractStartDate" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>تاریخ پایان قرارداد</label>
+                                            <input asp-for="Seller.ContractEndDate" type="date" class="form-control border-primary">
+                                            <span asp-validation-for="Seller.ContractEndDate" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <p>تاریخ پایان قرارداد : @Model.Seller.ContractEndDate.ToPersianDateTime().ToLongDateString()</p>
+                                </div>
+
+
+                                <h4 class="form-section">🖼️ عکس ها</h4>
+                                <div class="row">
+                                    <div class="col-md-3 col-sm-6 form-group">
+                                        <label for="up1"><img src="~/SellerDoc/@(Model.Seller.ContractBirthCertificate)" class="img-input" style="width:270px;height:200px;" id="img1" /></label><input name="ContractBirthCertificate" type="file" id="up1" accept="image/*" class="upload-input" />
+                                    </div>
+                                    <div class="col-md-3 col-sm-6 form-group" id="pic2">
+                                        <label for="up2"><img src="~/SellerDoc/@(Model.Seller.ContractNationalCard)" class="img-input" style="width:270px;height:200px;" id="img2" /></label><input name="ContractNationalCard" type="file" id="up2" accept="image/*" class="upload-input" />
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="form-actions text-left">
+                                <button type="button" class="btn btn-warning mr-1">
+                                    <i class="ft-x"></i> Cancel
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="la la-check-square-o"></i> Save
+                                </button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

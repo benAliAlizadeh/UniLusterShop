@@ -1,0 +1,144 @@
+﻿@page
+@model Shop_MVC.Pages.Admin.User.EditModel
+@{
+}
+
+<div class="content-detached">
+    <div class="content-body">
+        <div class="">
+            <div class="card" style="height: 2000.56px;">
+                <div class="card-header">
+                    <h4 class="card-title" id="basic-layout-colored-form-control">@Model.User.FullName (@Model.User.RoleId)</h4>
+                    <a class="heading-elements-toggle"><i class="la la-ellipsis-v font-medium-3"></i></a>
+                    <div class="heading-elements">
+                        <ul class="list-inline mb-0">
+                            <li><a data-action="collapse"><i class="ft-minus"></i></a></li>
+                            <li><a data-action="reload"><i class="ft-rotate-cw"></i></a></li>
+                            <li><a data-action="expand"><i class="ft-maximize"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-content collapse show">
+                    <div class="card-body">
+
+                        <form class="form" method="post" enctype="multipart/form-data">
+                            <input type="hidden" asp-for="User.UserId" />
+                            <div class="form-body">
+                                <h4 class="form-section"><i class="la la-eye"></i> اطلاعات کلی</h4>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>کد فروشگاه : @Model.User.UserId</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>تاریخ ثبت نام : @Model.User.RegisterDateTime.ToPersianDateTime()</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-3 col-sm-6 form-group">
+                                        <label for="up1"><img src="~/UserProfile/@(Model.User.ImageName)" class="img-input" style="width:100px;height:100px;" id="img1" /></label><input name="ProfImg" type="file" id="up1" accept="image/*" class="upload-input" />
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>نام کاربر</label>
+                                            <input asp-for="User.FullName" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="User.FullName" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>وضعیت</label>
+                                            <input asp-for="User.IsActive" type="checkbox" class="form-control border-primary">
+                                            <span asp-validation-for="User.IsActive" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>بیوگرافی</label>
+                                            <input asp-for="User.Bio" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="User.Bio" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>شغل</label>
+                                            <input asp-for="User.Work" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="User.Work" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label> تولد</label>
+                                            <input asp-for="User.BirthDay" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="User.BirthDay" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>کد ملی</label>
+                                            <input asp-for="User.NationalCode" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="User.NationalCode" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>شماره شبا</label>
+                                            <input asp-for="User.ShabaNumber" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="User.ShabaNumber" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>شماره موبایل</label>
+                                            <input asp-for="User.PhoneNumber" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="User.PhoneNumber" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>تلفن</label>
+                                            <input asp-for="User.Telephone" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="User.Telephone" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>ایمیل</label>
+                                            <input asp-for="User.Email" type="text" class="form-control border-primary">
+                                            <span asp-validation-for="User.Email" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions text-left">
+                                <button type="button" class="btn btn-warning mr-1">
+                                    <i class="ft-x"></i> Cancel
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="la la-check-square-o"></i> Save
+                                </button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

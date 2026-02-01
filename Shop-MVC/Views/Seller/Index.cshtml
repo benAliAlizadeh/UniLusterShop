@@ -1,0 +1,104 @@
+﻿﻿@using Shop_Domain.Entities.Seller
+@model Seller
+@{
+    ViewData["Title"] = "پنل فروشندگی";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section MetaTags {
+    <meta content="پنل فروشندگی لوستر شاپ ,پنل فروشندگی, فروشنده شو , خرید اینترنتی,سایت فروشگاهی,فروشگاه لوستر شاپ,لوستر شاپ,فروشگاه اینترنتی لوستر شاپ" name="keywords" />
+    <meta content="پنل فروشندگی - فروشگاه اینترنتی لوستر شاپ." name="description" />
+    <meta property="og:type" content="Manage" />
+    <meta property="og:title" content="پنل فروشندگی" />
+    <meta property="og:description" content="فروشگاه اینترنتی لوستر شاپ - پنل فروشندگی 😉" />
+    <meta property="og:image" content="https://gal-apar.ir/assets/images/logo/logo.png" />
+    <meta property="og:url" content="https://gal-apar.ir/assets/images/logo/logo.png" />
+    <meta property="og:site_name" content="لوستر شاپ" />
+    <meta name="twitter:title" content="پنل فروشندگی لوستر شاپ">
+    <meta name="twitter:description" content="بیا آنلاین بخر و آنلاین بفروش 😉">
+    <meta name="twitter:image" content="https://gal-apar.ir/assets/images/logo/logo.png">
+    <link rel="profile" href="https://gal-apar.ir">
+}
+
+<div class="breadcrumb-area breadcrumb-area-padding-2 bg-gray-2">
+    <div class="custom-container">
+        <div class="breadcrumb-content text-center">
+            <ul>
+                <li>
+                    <a href="/SellerManage" title="پنل فروشندگی لوستر شاپ">پنل @Model.StoreName</a>
+                </li>
+                <li class="active"> داشبورد </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="terms-of-service-area pt-75 pb-35">
+    <div class="container">
+        <div class="row flex-row-reverse">
+            <div class="col-lg-8">
+                <div class="medizin-common-style-wrap ls-seller-card">
+                    <div class="medizin-common-paragraph-style ls-seller-pad">
+
+                        <h2 class="ls-seller-title">🏪فروشگاه @Model.StoreName</h2>
+
+                        <a href="/ManageProducts" class="btn btn-outline-success">مدیریت فروشگاه</a>
+
+                        <div class="ls-seller-divider"></div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h3>💁‍♂️درباره شما</h3>
+                                <p>کد ملی : @Model.NationalCode</p>
+                                <p>آدرس : @Model.StoreAddress</p>
+                                <p>تاریخ شروع فروشندگی : @Model.StoreCreatedTime.ToPersianDateTime().ToLongDateString()</p>
+                            </div>
+                            <div class="col-md-6 p-4">
+                                <img src="~/SellerDoc/@Model.ContractBirthCertificate" width="150px" height="100px" class="img-input" />
+                                <img src="~/SellerDoc/@Model.ContractNationalCard" width="150px" height="100px" class="img-input" />
+                            </div>
+
+                            <div class="col-12">
+                                <div class="ls-seller-divider"></div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <h3>💸وضعیت مالی</h3>
+                                <p>فروش : @Model.Price.ToString("#,0") تومان</p>
+                                <p>دریافت شده : @Model.GivePrice.ToString("#,0") تومان</p>
+                                <p>بدهی سایت به شما : @((Model.Price - Model.GivePrice).ToString("#,0")) تومان</p>
+                            </div>
+                            <div class="col-md-6 p-4">
+                                @if ((Model.Price - Model.GivePrice) > 0)
+                                {
+                                    <a href="/SettlementRequest/@Model.SellerId" class="btn btn-outline-warning">درخواست تصویه حساب</a>
+                                }
+                            </div>
+
+                            <div class="col-12">
+                                <div class="ls-seller-divider"></div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <h3>🖋️قرارداد</h3>
+                                <a>متن و برگ قرارداد📝</a>
+                                <p>شماره قرارداد : @Model.ContractNumber</p>
+                                <p>تاریخ شروع قرارداد : @Model.ContractStartDate.ToPersianDateTime().ToLongDateString()</p>
+                                <p>تاریخ پایان قرارداد : @Model.ContractEndDate.ToPersianDateTime().ToLongDateString()</p>
+                            </div>
+                            <div class="col-md-6 p-4">
+                                @if (DateTime.Now >= Model.ContractEndDate)
+                                {
+                                    <a href="/RequestForContractExtension/@Model.SellerId" class="btn btn-outline-warning">درخواست تمدید قرارداد</a>
+                                }
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <partial name="_SellerHeader" />
+        </div>
+    </div>
+</div>

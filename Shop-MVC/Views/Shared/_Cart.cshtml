@@ -1,0 +1,61 @@
+﻿@using Shop_Domain.ViewModels
+@model List<CartOrderDetailsViewModel>
+
+@if (Model.Count > 0)
+{
+    <a href="/Cart">
+        <i class="far fa-shopping-bag"></i>
+        <span class="pro-count blue">@Model.Count</span>
+    </a>
+
+    <div class="cart-dropdown-wrap">
+        <ul>
+            @foreach (var item in Model)
+            {
+                <li>
+                    <div class="shopping-cart-img">
+                        <a href="/product/@item.ProductId"><img src="~/ProductImag/@item.PictureName" alt="" title="@item.ProductName"></a>
+                    </div>
+                    <div class="shopping-cart-title">
+                        <h4><a href="/product/@item.ProductId"> @item.ProductName @((item.ProductFeatureId > 0)?item.ProductFeatureTitle : "")</a></h4>
+                        <h3><span>@item.Count × </span>@item.TotalPrice.ToString("#,0") تومان</h3>
+                    </div>
+                    <div class="shopping-cart-delete">
+                        <a href="#" class="CardRemovelBtn" data-productid="@item.ProductId" data-featureid="@((item.ProductFeatureId > 0)?item.ProductFeatureId : 0)"><i class="far fa-times"></i></a>
+                    </div>
+                </li>
+            }
+        </ul>
+
+        <div class="shopping-cart-footer">
+            @{
+                decimal allPrice = 0;
+                @foreach (var item in Model)
+                {
+                    allPrice += item.TotalPrice;
+                }
+            }
+            <div class="shopping-cart-total">
+                <h4>جمع کل<span>@allPrice.ToString("#,0") تومان</span></h4>
+            </div>
+            <div class="shopping-cart-button">
+                <a href="/Cart"> مشاهده سبد</a>
+                <a href="/Checkout"> ثبت نهایی </a>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    $('.CardRemovelBtn').click(
+        function(e) {
+            var ProId = $(this).data('productid');
+            var FeatureId = $(this).data('featureid');
+            $.ajax({
+                method: "POST",
+                url: "/RemoveOrderDetailInHeaderCart?productId=" + ProId + "&productFeatureId=" + FeatureId
+            }).done(function(result) {
+                $("#headerCart").html(result);
+            });
+        });
+</script>

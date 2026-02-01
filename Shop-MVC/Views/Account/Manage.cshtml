@@ -1,0 +1,312 @@
+﻿﻿@using Shop_Domain.Entities.Users
+@using Shop_Domain.ViewModels
+@model ManageViewModel
+@{
+    ViewData["Title"] = "لوستر شاپ - پنل کاریری";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section MetaTags {
+    <meta content=" پنل کاریری, پنل کاریری لوستر شاپ , خرید اینترنتی,سایت فروشگاهی,فروشگاه لوستر شاپ,لوستر شاپ,فروشگاه اینترنتی لوستر شاپ" name="keywords" />
+    <meta content="با ثبت نام در لوستر شاپ خرید های خود را آسان کنید - فروشگاه اینترنتی لوستر شاپ." name="description" />
+    <meta property="og:type" content="Manage" />
+    <meta property="og:title" content=" پنل کاریری" />
+    <meta property="og:description" content="فروشگاه اینترنتی لوستر شاپ -  پنل کاریری 😉" />
+    <meta property="og:image" content="https://gal-apar.ir/assets/images/logo/logo.png" />
+    <meta property="og:url" content="https://gal-apar.ir/assets/images/logo/logo.png" />
+    <meta property="og:site_name" content="لوستر شاپ" />
+    <meta name="twitter:title" content=" پنل کاریری لوستر شاپ">
+    <meta name="twitter:description" content="فروشگاه اینترنتی لوستر شاپ -  پنل کاریری 😉">
+    <meta name="twitter:image" content="https://gal-apar.ir/assets/images/logo/logo.png">
+    <link rel="profile" href="https://gal-apar.ir/AboutUs">
+}
+
+<div class="breadcrumb-area breadcrumb-area-padding-2 bg-gray-2">
+    <div class="custom-container">
+        <div class="breadcrumb-content text-center">
+            <ul>
+                <li><a href="/" title="لوستر شاپ">لوستر شاپ</a></li>
+                <li class="active">مدیریت حساب 📎 سطح کاربری : (🔸@Model.User.Role)</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="my-account-area pt-75 pb-75">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <div class="myaccount-page-wrapper">
+
+                    <div class="row">
+                        <div class="col-lg-4 col-md-4">
+                            <div class="myaccount-tab-menu nav" role="tablist">
+                                <a href="#dashboad" class="active" data-toggle="tab">داشبورد</a>
+                                <a href="#address-edit" data-toggle="tab">🗺️آدرس ها</a>
+                                <a href="#account-info" data-toggle="tab"> 💁‍♂️جزئیات حساب </a>
+                                <a href="#orders" data-toggle="tab"> 🛒سفارشات </a>
+                                <a href="#payment" data-toggle="tab"> تراکنش ها</a>
+
+                                @if (Model.User.Role == "مشتری")
+                                {
+                                    <a href="/SellerRegister"> ارتقا سطح کاربری (🔸فروشندگی) </a>
+                                }
+                                else if (Model.User.Role == "فروشنده")
+                                {
+                                    <a href="/SellerManage"> 📦مدیریت فروشگاه</a>
+                                }
+                                else if (Model.User.Role == "ادمین" || Model.User.Role == "مدیر")
+                                {
+                                    <a> 🧑‍💼پنل مدیریت </a>
+                                }
+
+                                <a asp-controller="Account" asp-action="Logout" asp-route-returnUrl="/" onclick="return confirm('مطمعنی میخوای از حسابت خارج شی؟')"> 🚪خروج </a>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-8 col-md-8">
+                            <div class="tab-content" id="myaccountContent">
+
+                                <div class="tab-pane fade show active" id="dashboad" role="tabpanel">
+                                    <div class="myaccount-content">
+                                        <div class="welcome">
+                                            <p>سلام, <strong>@Model.User.FullName</strong> <strong>به حساب کاربریت خوش اومدی</strong>:)</p>
+                                        </div>
+
+                                        <p class="mb-0">
+                                            از داشبورد حساب خود می توانید <a href="#">سفارشات و صورتحساب</a> را مدیریت کنید و
+                                            <a href="#">آدرس هات</a> و <a href="#">جزئیات حساب</a> را ویرایش کنید
+                                        </p>
+                                        <p>تاریخ عضویت شما  به فولیپ : @Model.User.RegisterDateTime.ToPersianDateTime().ToLongDateTimeString()</p>
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane fade" id="orders" role="tabpanel">
+                                    <div class="myaccount-content">
+                                        <div class="myaccount-table table-responsive text-center">
+                                            @if (Model.Orders.Count > 0)
+                                            {
+                                                <table class="table table-bordered">
+                                                    <thead class="thead-light">
+                                                        <tr>
+                                                            <th>شماره سفارش</th>
+                                                            <th>تاریخ</th>
+                                                            <th>وضعیت</th>
+                                                            <th>جمع کل</th>
+                                                            <th>عمل</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @foreach (var item in Model.Orders)
+                                                        {
+                                                            <tr>
+                                                                <td>@item.OrderId</td>
+                                                                <td>@item.OrderDate.ToPersianDateTime()</td>
+                                                                <td>@item.Status</td>
+                                                                <td>@item.Price.ToString("#,0") تومان</td>
+                                                                @if (item.Status == "ارسال شده" || item.Status == "در حال ارسال")
+                                                                {
+                                                                    <td><a href="https://print.gal-apar.ir/Home/PrintPage?id=@item.OrderId" class="check-btn sqr-btn "> چاپ🐾</a></td>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <td></td>
+                                                                }
+                                                            </tr>
+                                                        }
+                                                    </tbody>
+                                                </table>
+                                            }
+                                            else
+                                            {
+                                                <p>در حال حاضر سفارشی ثبت نشده </p>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane fade" id="payment" role="tabpanel">
+                                    <div class="myaccount-content">
+                                        <p>وضعیت 200 به معتی تراکنش موفق میباشد</p>
+                                        <div class="myaccount-table table-responsive text-center">
+                                            @if (Model.Payments.Count > 0)
+                                            {
+                                                <table class="table table-bordered">
+                                                    <thead class="thead-light">
+                                                        <tr>
+                                                            <th>شماره تراکنش</th>
+                                                            <th>تاریخ</th>
+                                                            <th>وضعیت</th>
+                                                            <th>قیمت</th>
+                                                            <th>پیگیری آیدی پی</th>
+                                                            <th>پیگیری پرداخت</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @foreach (var item in Model.Payments)
+                                                        {
+                                                            <tr>
+                                                                <td>@item.PaymentIdPayId</td>
+                                                                <td>@((item.CreationDate.ToPersianDateTime()).ToShortDateTimeString())</td>
+                                                                <td>@item.Status</td>
+                                                                <td>@item.Amount.ToString("#,0") تومان</td>
+                                                                <td>@item.TrackId</td>
+                                                                <td>@item.ReportTrackId</td>
+                                                            </tr>
+                                                        }
+                                                    </tbody>
+                                                </table>
+                                            }
+                                            else
+                                            {
+                                                <p>در حال حاضر تراکنشی ثبت نشده </p>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane fade" id="address-edit" role="tabpanel">
+                                    <div class="myaccount-content myaccount-address">
+                                        @if (Model.Addresses.Count > 0)
+                                        {
+                                            <p>به طور پیش فرض آدرس های زیر در صفحه پرداخت استفاده می شود. </p>
+                                            <div class="row">
+                                                @foreach (var item in Model.Addresses)
+                                                {
+                                                    <div class="col-lg-6 col-md-6 col-12 col-sm-6">
+                                                        <div class="myaccount-address-wrap">
+                                                            <h3>جزئیات آدرس</h3>
+                                                            <div class="myaccount-address-content">
+                                                                <h4>@item.ReceiverFullName</h4>
+                                                                <p>@item.Ostan - @item.City - @item.Postal</p>
+                                                                <p>موبایل: @item.PhoneNumber</p>
+                                                                <p>کدپستی: @item.PostCode - پلاک: @item.No</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </div>
+                                        }
+
+                                        <br />
+                                        <p>-------------------------</p>
+                                        <h4>➕ ثبت آدرس جدید از فرم زیر</h4>
+                                        <br />
+                                        <partial name="_AddAddress" model="Model.Address" />
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane fade" id="account-info" role="tabpanel">
+                                    <div class="myaccount-content">
+                                        <div class="account-details-form">
+                                            <form asp-action="Manage" method="post" enctype="multipart/form-data">
+                                                <input type="hidden" asp-for="User.UserId" />
+                                                <div class="row">
+
+                                                    <div class="col-lg-6 text-center">
+                                                        <div class="account-info input-style mb-30">
+                                                            <img src="~/UserProfile/@Model.User.ImageName" class="UserPic" />
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-lg-6 text-center">
+                                                        <div class="account-info input-style mb-30 PicInput">
+                                                            <label>📷تغییر عکس</label>
+                                                            <input asp-for="User.Image">
+                                                            <label><span asp-validation-for="User.Image" class="text-danger"></span></label>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-lg-4">
+                                                        <div class="account-info input-style mb-30">
+                                                            <label>نام کامل *</label>
+                                                            <input asp-for="User.FullName" type="text" required>
+                                                            <label><span asp-validation-for="User.FullName" class="text-danger"></span></label>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-lg-4">
+                                                        <div class="account-info input-style mb-30">
+                                                            <label>کد ملی</label>
+                                                            <input asp-for="User.NationalCode" type="text">
+                                                            <label><span asp-validation-for="User.NationalCode" class="text-danger"></span></label>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-lg-4">
+                                                        <div class="account-info input-style mb-30">
+                                                            <label>تاریخ تولد</label>
+                                                            <input asp-for="User.BirthDay">
+                                                            <label><span asp-validation-for="User.BirthDay" class="text-danger"></span></label>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-lg-4">
+                                                        <div class="account-info input-style mb-30">
+                                                            <label>شماره موبایل</label>
+                                                            <input type="text" value="@Model.User.PhoneNumber" disabled>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-lg-4">
+                                                        <div class="account-info input-style mb-30">
+                                                            <label>تلفن ثابت</label>
+                                                            <input asp-for="User.Telephone" type="text">
+                                                            <label><span asp-validation-for="User.Telephone" class="text-danger"></span></label>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-lg-4">
+                                                        <div class="account-info input-style mb-30">
+                                                            <label>ایمیل</label>
+                                                            <input asp-for="User.Email" type="email">
+                                                            <label><span asp-validation-for="User.Email" class="text-danger"></span></label>
+                                                            <label><span asp-validation-for="User.Email" class="text-danger"></span></label>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-lg-6">
+                                                        <div class="account-info input-style mb-30">
+                                                            <label>شماره شبا برای بازگرداندن پول به حسابتان</label>
+                                                            <input asp-for="User.ShabaNumber" type="text">
+                                                            <label><span asp-validation-for="User.ShabaNumber" class="text-danger"></span></label>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-lg-6">
+                                                        <div class="account-info input-style mb-30">
+                                                            <label>شغل</label>
+                                                            <input asp-for="User.Work" type="text">
+                                                            <label><span asp-validation-for="User.Work" class="text-danger"></span></label>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-lg-12">
+                                                        <div class="account-info input-style mb-30">
+                                                            <label>بیوگرافی</label>
+                                                            <textarea asp-for="User.Bio" type="text"></textarea>
+                                                            <label><span asp-validation-for="User.Bio" class="text-danger"></span></label>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="account-info-btn">
+                                                    <button type="submit">ذخیره تغییرات</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

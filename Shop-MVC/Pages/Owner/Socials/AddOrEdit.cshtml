@@ -1,0 +1,51 @@
+﻿@page
+@model Shop_MVC.Pages.Owner.Socials.AddOrEditModel
+@{
+}
+
+<div class="row match-height text_center">
+    <div class="col-md-6">
+        <div class="card" style="height: 903.4px;">
+            <div class="card-header">
+            </div>
+            <div class="card-content collapse show">
+                <div class="card-body">
+                    <form method="post">
+                        <div class="form-body">
+                            @if (Model.Social != null && Model.Social.SocialId > 0)
+                            {
+                                <input asp-for="Social.SocialId" type="hidden" />
+                            }
+                            <div class="form-group">
+                                <label for="complaintinput1">اسم</label>
+                                <input type="text" id="complaintinput1" class="form-control round" placeholder="اینستاگرام" asp-for="Social.Name">
+                                <span asp-validation-for="Social.Name" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="complaintinput2">لوگو</label>
+                                <input type="text" id="complaintinput2" class="form-control round" placeholder="instagram" asp-for="Social.SocialPic">
+                                <span asp-validation-for="Social.SocialPic" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="complaintinput3">آدرس</label>
+                                <input type="url" id="complaintinput3" class="form-control round" placeholder="https://instagram.com/benalializadeh" asp-for="Social.Link">
+                                <span asp-validation-for="Social.Link" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="la la-check-square-o"></i> ذخیره
+                            </button>
+                            <a href="/owner/Socials" class="btn btn-warning mr-1">
+                                <i class="ft-x"></i> لغو
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

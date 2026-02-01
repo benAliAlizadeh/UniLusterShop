@@ -1,0 +1,18 @@
+﻿@using Shop_Domain.ViewModels
+@model CategoreisViewModel
+
+@foreach (var item in Model.Categories)
+{
+     <li class="menu-item-has-children">
+        <a class="menu-title" href="/Category/@item.CategoryId?category=@item.Name" title="@item.Name"> @item.Name </a>
+        <ul class="dropdown">
+            @foreach (var child in Model.CategoriesChild)
+            {
+                if (child.ParentId == item.CategoryId)
+                {
+                    <li><a href="/Category/@child.CategoryId?category=@child.Name"> @child.Name </a></li>
+                }
+            }
+        </ul>
+    </li>
+}

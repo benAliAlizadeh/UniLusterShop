@@ -1,0 +1,56 @@
+﻿﻿@using Shop_Domain.ViewModels
+@model RegisterPassAndName
+@{
+    ViewData["Title"] = "لوستر شاپ - ثبت نام";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="login-register-area pt-75 pb-75">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4"></div>
+
+            <div class="col-md-6">
+                <div class="login-register-wrap login-register-gray-bg">
+                    <div class="login-register-title">
+                        <h1> | به لوستر شاپ خوش آمدید </h1>
+                    </div>
+
+                    <div class="login-register-form">
+                        <form asp-action="completUserInformation">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl">
+                            <input asp-for="UserId" type="hidden">
+                            <input asp-for="PhoneNumber" type="hidden">
+
+                            <div class="privacy-policy-wrap">
+                                <p>برای فعال‌سازی حساب، اطلاعات زیر را تکمیل کنید.</p>
+                            </div>
+
+                            <div class="login-register-input-style input-style input-style-white">
+                                <label>نام کامل شما *</label>
+                                <input asp-for="FullName" style="width: 300px;" placeholder="نام و نام خانوادگی">
+                                <label><span asp-validation-for="FullName" class="text-danger"></span></label>
+                            </div>
+
+                            <div class="login-register-input-style input-style input-style-white">
+                                <label>تایین رمز عبور *</label>
+                                <input asp-for="Password" style="width: 300px;" placeholder="رمز عبور">
+                                <label><span asp-validation-for="Password" class="text-danger"></span></label>
+
+                                <input asp-for="RePassword" style="width: 300px;" placeholder=" تکرار رمز عبور ">
+                                <label><span asp-validation-for="RePassword" class="text-danger"></span></label>
+                            </div>
+
+                            <div class="login-register-btn login-register-input-style input-style input-style-white">
+                                <button type="submit" style="width: 300px;">فعال سازی و ورود</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-2"></div>
+        </div>
+    </div>
+</div>

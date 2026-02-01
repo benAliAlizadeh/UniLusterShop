@@ -1,0 +1,40 @@
+﻿﻿@using Shop_Domain.ViewModels
+@model List<CartOrderDetailsViewModel>
+
+@foreach (var item in Model)
+{
+    <tr>
+        <td class="product-thumbnail">
+            <a title="@item.PictureName" href="/product/@item.ProductId"><img src="~/ProductImag/@item.PictureName" alt="@item.ProductName" title="@item.ProductName @item.ProductFeatureTitle"></a>
+        </td>
+        <td class="product-name">
+            <h5><a title="@item.PictureName" href="/Product/@item.ProductId?product=@item.ProductName"> @(item.ProductName + ((item.ProductFeatureId > 0) ? "  (نوع : " + @item.ProductFeatureTitle + ")" : "")) </a></h5>
+        </td>
+        <td class="cart-quality">
+            <div class="pro-details-action tooltip-style-4">
+                @{
+                    bool maxCount = (item.Count == item.QuantityInStock);
+                }
+                @if (!maxCount)
+                {
+                    <button aria-label="بیشترش کن" class="CardAddcBtn" data-productid="@item.ProductId" data-featureid="@((item.ProductFeatureId > 0) ? item.ProductFeatureId : 0)"><i class="fas fa-plus"></i></button>
+                }
+
+            </div>
+            <span>@item.Count</span>
+            <div class="pro-details-action tooltip-style-4">
+                @{
+                    bool hasOne = (item.Count == 1);
+                }
+                @if (!hasOne)
+                {
+                    <button aria-label="یکی کم کن" class="CardRemovecBtn" data-productid="@item.ProductId" data-featureid="@((item.ProductFeatureId > 0) ? item.ProductFeatureId : 0)"><i class="fas fa-minus"></i></button>
+                }
+            </div>
+        </td>
+        <td class="product-total"><span>@item.TotalPrice.ToString("#,0") تومان</span></td>
+        <td class="product-remove"><a href="#" class="CartFullRemove" data-productid="@item.ProductId" data-featureid="@((item.ProductFeatureId > 0) ? item.ProductFeatureId : 0)">حذف</a></td>
+    </tr>
+}
+
+<script src="~/js/site.js"></script>

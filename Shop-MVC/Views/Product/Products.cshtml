@@ -1,0 +1,84 @@
+﻿﻿@using Shop_Domain.ViewModels
+@model ProductsViewModel
+@{
+    string tags = "خرید اینترنتی,سایت فروشگاهی,فروشگاه لوستر شاپ,لوستر شاپ,فروشگاه اینترنتی لوستر شاپ";
+    string title = "فروشگاه اینترنتی لوستر شاپ";
+    if (ViewBag.txtSearch != null)
+    {
+        title = $"{ViewBag.txtSearch} - " + "لوستر شاپ";
+        tags += $", {ViewBag.txtSearch}, خرید {ViewBag.txtSearch} ,";
+    }
+    else if (ViewBag.txtCategory != null)
+    {
+        title = $"{ViewBag.txtCategory} - " + "لوستر شاپ";
+        tags += $", {ViewBag.txtCategory}, خرید {ViewBag.txtCategory} , گروه بندی {ViewBag.txtCategory} ,";
+    }
+
+    ViewData["Title"] = title;
+}
+
+@section MetaTags {
+    <meta content="@tags" name="keywords" />
+    <meta content="فروشگاه اینترنتی لوستر شاپ یک پلتفرم یرای خرید و فروش بوده تا بتواند در آنلاین کردن کسب و کار ها نقش مفیدی ایفا کند, و به دنبال جذب رضایت خریدار و همچنین فروشنده میباشد." name="description" />
+    <meta property="og:type" content="store" />
+    <meta property="og:title" content="@title" />
+    <meta property="og:description" content="فروشگاه اینترنتی لوستر شاپ یبیا آنلاین بخر و آنلاین بفروش 😉" />
+    <meta property="og:image" content="https://gal-apar.ir/assets/images/logo/logo.png" />
+    <meta property="og:url" content="https://gal-apar.ir/assets/images/logo/logo.png" />
+    <meta property="og:site_name" content="لوستر شاپ" />
+    <meta name="twitter:title" content="@title">
+    <meta name="twitter:description" content="بیا آنلاین بخر و آنلاین بفروش 😉">
+    <meta name="twitter:image" content="https://gal-apar.ir/assets/images/logo/logo.png">
+    <link rel="profile" href="https://gal-apar.ir/Products">
+}
+
+<div class="breadcrumb-area breadcrumb-area-padding-2 bg-gray-2">
+    <div class="custom-container">
+        <div class="breadcrumb-content text-center">
+            <ul>
+                <li>
+                    <a href="/" title="لوستر شاپ">لوستر شاپ</a>
+                </li>
+                <li class="active"> فروشگاه</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="shop-area pt-75 pb-55">
+    <div class="custom-container">
+        <div class="row flex-row-reverse">
+            <div class="col-lg-9" id="Products">
+                <partial name="_ProductsView" model="@Model.Products" />
+            </div>
+
+            <div class="col-lg-3">
+                <div class="sidebar-wrapper sidebar-wrapper-mr1">
+                    <div class="sidebar-widget sidebar-widget-wrap sidebar-widget-padding-1 mb-20">
+                        <h4 class="sidebar-widget-title"> دسته بندی</h4>
+                        <div class="sidebar-categories-list">
+                            <ul>
+                                @foreach (var item in Model.Categories)
+                                {
+                                    <li>
+                                        <a href="/Category/@item.CategoryId?category=@item.Name" title="@item.Name"> @item.Name </a>
+                                        <ul>
+                                            @foreach (var child in Model.CategoriesChild)
+                                            {
+                                                if (child.ParentId == item.CategoryId)
+                                                {
+                                                    <li><a href="/Category/@child.CategoryId?category=@child.Name" title="@item.Name">@child.Name</a></li>
+                                                }
+                                            }
+                                        </ul>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

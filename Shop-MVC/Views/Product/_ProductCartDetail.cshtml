@@ -1,0 +1,91 @@
+﻿@using Shop_Domain.ViewModels
+@model ProductCartDetailViewModel
+
+@if (Model.Product.HasVariety != null)
+{
+    if (Model.Product.HasVariety == "color")
+    {
+        <div class="pro-details-color-wrap">
+            <span> رنگ</span>
+            <div class="pro-details-color-list pro-details-color-mrg tooltip-style-3">
+                <ul>
+                    @foreach (var item in Model.Product.ProductFeatures.Where(c => c.IsActive))
+                    {
+                        <li><a title="@Model.Product.ProductName مدل @item.Title" style="background-color:@item.Value" aria-label="@Model.Product.ProductName مدل @item.Title" class="@((item.ProductFeatureId == Model.ActiveFeature.ProductFeatureId)?"activeColor":"ChangeFeatureBtn")" data-productid="@Model.Product.ProductId" data-featureid="@item.ProductFeatureId"></a></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    }
+    else if (Model.Product.HasVariety == "size")
+    {
+        <div class="pro-details-color-wrap">
+            <span> سایر</span>
+            <div class="dropdown">
+                <button class="dropbtn">@Model.ActiveFeature.Title 🔻</button>
+                <div class="dropdown-content">
+                    @foreach (var item in Model.Product.ProductFeatures.Where(c => c.IsActive))
+                    {
+                        if (item.ProductFeatureId != Model.ActiveFeature.ProductFeatureId)
+                        {
+                            <a title="@Model.Product.ProductName مدل @item.Title" class="ChangeSizeFeatureBtn" data-productid="@Model.Product.ProductId" data-featureid="@item.ProductFeatureId">@item.Title</a>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    }
+}
+<div class="pro-details-quality-stock-area">
+    <span> مقدار </span>
+    <div class="pro-details-quality-stock-wrap">
+
+        <div class="pro-details-stock">
+            <span><i class="fas fa-check-circle"></i> @(Model.Product.QuantityInStock) عدد موجود است </span>
+        </div>
+    </div>
+</div>
+
+<div class="pro-details-action-wrap">
+    @if (Model.Product.QuantityInStock > 0)
+    {
+        @if (Model.OrderDetail != null)
+        {
+
+            <div class="pro-details-action tooltip-style-4">
+                @{
+                    bool hasOne = (Model.OrderDetail.Count == 1) ? true : false;
+                }
+                <button aria-label="@((hasOne)?"حذف از سبد خرید":"یکی کم کن")" class="CardRemoveBtn" data-productid="@Model.Product.ProductId" data-featureid="@((Model.ActiveFeature != null)?Model.ActiveFeature.ProductFeatureId : 0)"><i class="fas @((hasOne)?"fa-recycle":"fa-minus")"></i></button>
+            </div>
+            <span>@Model.OrderDetail.Count</span>
+            <div class="pro-details-action tooltip-style-4">
+                @{
+                    bool maxCount = (Model.OrderDetail.Count == Model.Product.QuantityInStock) ? false : true;
+                }
+                @if (maxCount)
+                {
+                    <button aria-label="بیشتر کن" class="CardAddBtn" data-procount="@Model.Product.QuantityInStock" data-productid="@Model.Product.ProductId" data-featureid="@((Model.ActiveFeature != null)?Model.ActiveFeature.ProductFeatureId : 0)"><i class="fas fa-plus"></i></button>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="pro-details-add-to-cart">
+                <button href="#top" class="CardAddBtn" data-productid="@Model.Product.ProductId" data-featureid="@((Model.ActiveFeature != null)?Model.ActiveFeature.ProductFeatureId : 0)">افزودن به سبد خرید</button>
+            </div>
+        }
+    }
+    else
+    {
+        <p class="otherAddress p-2 mt-10">کالا تمام شده، لطفا منتظر شارژ باشید 🌹</p>
+    }
+
+    <div class="pro-details-action tooltip-style-4">
+        <button aria-label="@((Model.Liked != null)?"حذف از علاقه مندی‌ها":"افزودن به علاقه مندی‌ها")" class="@((User.Identity.IsAuthenticated)?"LikeProduct":"LoginClass")" data-productid="@Model.Product.ProductId" data-featureid="@((Model.ActiveFeature != null)?Model.ActiveFeature.ProductFeatureId : 0)"><i class="far fa-heart"></i> </button>
+        @*<button aria-label="مقایسه"><i class="far fa-signal"></i> </button>*@
+    </div>
+</div>
+<script src="~/assets/js/main.js"></script>
+<script src="~/js/site.js"></script>

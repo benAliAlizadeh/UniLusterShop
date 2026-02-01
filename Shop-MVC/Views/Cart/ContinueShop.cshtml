@@ -1,0 +1,341 @@
+﻿﻿@using Shop_Domain.ViewModels
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "ثبت سفارش - لوستر شاپ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="breadcrumb-area breadcrumb-area-padding-2 bg-gray-2">
+    <div class="custom-container">
+        <div class="breadcrumb-content text-center">
+            <ul>
+                <li>
+                    <a href="/" title="لوستر شاپ">لوستر شاپ</a>
+                </li>
+                <li class="active"> پرداخت </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="checkout-area pt-75 pb-75">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-7">
+
+                @if (!User.Identity.IsAuthenticated)
+                {
+                    <div class="customer-zone padding-20-row-col mb-10">
+                        <p class="cart-page-title">حساب دارید؟ </p>
+                        <p>جون دلم برای ادامه خرید ابتدا باید <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Checkout" title="ورود به لوستر شاپ">وارد</a> سایت بشی و یا <a asp-controller="Account" asp-action="Register" asp-route-returnUrl="/Checkout" title="ثبت نام لوستر شاپ">ثبت‌نام</a> کنی 😁 </p>
+                    </div>
+                }
+                else
+                {
+                    <div class="customer-zone mb-30">
+                        @if (Model.Discount == 0)
+                        {
+                            <p class="cart-page-title"> کد تخفیف داری؟ <a class="checkout-click3" href="#"> از اینجا اعمال کن </a></p>
+                            <div class="checkout-login-info3 input-style">
+                                <form action="DiscountSumbit" method="post">
+                                    <input asp-for="DiscountPost.Discount" type="text" placeholder="کد رو وارد کن،  سپس رو ایـ🎁ـن بزن        👈" required>
+                                    <button type="submit"><i class="fal fa-gift"></i></button>
+                                </form>
+                                <label><span asp-validation-for="DiscountPost.Discount" class="text-danger"></span></label>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="cart-page-title"> دوست عزیزم کد تخفیف @Model.Discount.ToString("#,0") تومان با موفقیت برای سفارشت ثبت شده 🌹 </p>
+                        }
+                    </div>
+
+                    @if (Model.Addresses.Count == 0)
+                    {
+                        <div class="billing-info-wrap padding-20-row-col">
+                            <h3>آدرستو برامون بنویس 🗺️👇</h3>
+                            <form action="CheckoutPost" method="post">
+
+                                <div class="row">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="billing-info input-style mb-35">
+                                            <label>نام‌کامل گیرنده*</label>
+                                            <input asp-for="CheckoutPostWithoutAddress.ReceiverFullName" type="text" placeholder="تحویل گیرنده">
+                                            <label><span asp-validation-for="CheckoutPostWithoutAddress.ReceiverFullName" class="text-danger"></span></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="billing-info input-style mb-35">
+                                            <label>کد ملی (اختیاری)</label>
+                                            <input asp-for="CheckoutPostWithoutAddress.NationalCode" placeholder="کد ملی 10 رقمی گیرنده">
+                                            <label><span asp-validation-for="CheckoutPostWithoutAddress.NationalCode" class="text-danger"></span></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="select-style billing-select mb-35">
+                                            <label>استان*</label>
+                                            <select asp-for="CheckoutPostWithoutAddress.Ostan" class="select-active">
+                                                <option></option>
+                                                <option>آذربایجان شرقی</option>
+                                                <option>آذربایجان غربی</option>
+                                                <option>اردبیل</option>
+                                                <option>اصفهان</option>
+                                                <option>البرز</option>
+                                                <option>ایلام</option>
+                                                <option>بوشهر</option>
+                                                <option>تهران</option>
+                                                <option>چهارمحال و بختیاری</option>
+                                                <option>خراسان جنوبی</option>
+                                                <option>خراسان رضوی</option>
+                                                <option>خراسان شمالی</option>
+                                                <option>خوزستان</option>
+                                                <option>زنجان</option>
+                                                <option>سمنان</option>
+                                                <option>سیستان و بلوچستان</option>
+                                                <option>فارس</option>
+                                                <option>قزوین</option>
+                                                <option>قم</option>
+                                                <option>کردستان</option>
+                                                <option>کرمان</option>
+                                                <option>کرمانشاه</option>
+                                                <option>کهگیلویه وبویراحمد</option>
+                                                <option>گلستان</option>
+                                                <option>گیلان</option>
+                                                <option>لرستان</option>
+                                                <option>مازندران</option>
+                                                <option>مرکزی</option>
+                                                <option>هرمزگان	</option>
+                                                <option>همدان</option>
+                                                <option>یزد</option>
+                                            </select>
+                                            <label><span asp-validation-for="CheckoutPostWithoutAddress.Ostan" class="text-danger"></span></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="billing-info input-style mb-35">
+                                            <label>شهر*</label>
+                                            <input asp-for="CheckoutPostWithoutAddress.City" type="text" placeholder="شهر">
+                                            <label><span asp-validation-for="CheckoutPostWithoutAddress.City" class="text-danger"></span></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="billing-info input-style mb-35">
+                                            <label>آدرس کامل*</label>
+                                            <input asp-for="CheckoutPostWithoutAddress.Postal" placeholder="آدرس منزل خود را با دقت تایپ نمائید" type="text">
+                                            <label><span asp-validation-for="CheckoutPostWithoutAddress.Postal" class="text-danger"></span></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="billing-info input-style mb-35">
+                                            <label>پلاک*</label>
+                                            <input asp-for="CheckoutPostWithoutAddress.No" type="text" placeholder="پلاک">
+                                            <label><span asp-validation-for="CheckoutPostWithoutAddress.No" class="text-danger"></span></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="billing-info input-style mb-35">
+                                            <label>واحد</label>
+                                            <input asp-for="CheckoutPostWithoutAddress.Unit" type="text" placeholder="واحد">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="billing-info input-style mb-35">
+                                            <label>کد پستی*</label>
+                                            <input asp-for="CheckoutPostWithoutAddress.PostCode" tplaceholder="کد پستی">
+                                            <label><span asp-validation-for="CheckoutPostWithoutAddress.PostCode" class="text-danger"></span></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="billing-info input-style mb-35">
+                                            <label>شماره موبایل*</label>
+                                            <input asp-for="CheckoutPostWithoutAddress.PhoneNumber" type="text" placeholder="شماره موبایل">
+                                            <label><span asp-validation-for="CheckoutPostWithoutAddress.PhoneNumber" class="text-danger"></span></label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="billing-info-wrap padding-20-row-col">
+                                    <div class="additional-info-wrap">
+                                        <label> یادداشت های سفارش (اختیاری) </label>
+                                        <textarea asp-for="CheckoutPostWithoutAddress.Message" placeholder="هر نوشته ای فکر میکنی بعدا در مورد این خرید برات یادآوری داشته باشد 👌" name="message"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="grand-total-wrap" style="visibility:hidden;">
+                                    <div class="grand-total-btn" style="visibility:visible;">
+                                        <a class="sub">ثبت نهایی و پرداخت </a>
+                                    </div>
+                                    <button type="submit" id="sub"></button>
+                                </div>
+
+                            </form>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="payment-details-area">
+                            <h4> مشاهده و انتخاب آدرس </h4>
+                            <div class="payment-method">
+                                @{
+                                    int i = 1;
+                                }
+                                @foreach (var item in Model.Addresses.OrderByDescending(c => c.CreateDate))
+                                {
+                                    if (i == 1)
+                                    {
+                                        <div class="sin-payment payment-selected mb-20">
+                                            <input id="payment_method_1" class="input-radio" type="radio" value="cheque" checked="checked" name="payment_method">
+                                            <label for="payment_method_1">
+                                                <span>
+                                                    <img class="nomal-img" src="~/icon/mapicon.png" width="50px" height="50px" alt="">
+                                                    <img class="active-img" src="~/icon/mapiconActive.png" width="50px" height="50px" alt="">
+                                                </span>
+                                                @item.Postal
+                                            </label>
+                                            <div class="payment-box payment_method_bacs" data-addressid="@item.AddressId">
+                                                <p>استان: @item.Ostan ,  شهر: @item.City , پلاک: @item.No , کد پستی: @item.PostCode , گیرنده: @item.ReceiverFullName .</p>
+                                            </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="sin-payment mb-20">
+                                            <input data-addressid="@item.AddressId" id="payment_method_@i" class="input-radio" type="radio" value="cheque" name="payment_method">
+                                            <label for="payment_method_@i">
+                                                <span>
+                                                    <img class="nomal-img" src="~/icon/mapicon.png" width="50px" height="50px" alt="">
+                                                    <img class="active-img" src="~/icon/mapiconActive.png" width="50px" height="50px" alt="">
+                                                </span>
+                                                @item.Postal
+                                            </label>
+                                            <div class="payment-box payment_method_bacs" data-addressid="@item.AddressId">
+                                                <p>استان: @item.Ostan ,  شهر: @item.City , پلاک: @item.No , کد پستی: @item.PostCode , گیرنده: @item.ReceiverFullName .</p>
+                                            </div>
+                                        </div>
+                                    }
+
+                                    i++;
+                                }
+
+                                <div class="customer-zone">
+                                    <p class="otherAddress">⚠️ جون دل اگر خواستی به یه آدرس دیگه ارسال کنی از بخش <a asp-controller="Account" asp-action="Manage">مدیریت قسمت آدرس ها</a> آدرس رو اضافه کن و سپس دوباره به سبد خرید برگرد و انتخابش کن</p>
+                                </div>
+                            </div>
+
+                            <form action="PostCheckout" method="post">
+                                <div style="visibility:hidden;">
+                                    <input type="hidden" asp-for="CheckoutPost.AddressId" id="addressid" value="">
+                                </div>
+
+                                <div class="billing-info-wrap padding-20-row-col">
+                                    <div class="additional-info-wrap">
+                                        <label> یادداشت های سفارش (اختیاری) </label>
+                                        <textarea asp-for="CheckoutPost.Message" placeholder="هر نوشته ای فکر میکنی بعدا در مورد این خرید برات یادآوری داشته باشد 👌"></textarea>
+                                    </div>
+                                </div>
+
+                                @if (Model.OrderDetails.Count > 0)
+                                {
+                                    <div class="grand-total-wrap" style="visibility:hidden;">
+                                        <div class="grand-total-btn" style="visibility:visible;">
+                                            <a class="sub">ثبت نهایی و پرداخت </a>
+                                        </div>
+                                        <button type="submit" id="sub"></button>
+                                    </div>
+                                }
+                            </form>
+                        </div>
+                    }
+                }
+            </div>
+
+            <div class="col-lg-5">
+                <div class="order-summary">
+                    @if (Model.OrderDetails.Count > 0)
+                    {
+                        decimal allPrice = 0;
+                        decimal cost = 0;
+                        decimal eachCost = 0;
+                        decimal eachNum = 0;
+                        List<int> sellers = new();
+
+                        <div class="order-summary-title">
+                            <h3>خلاصه خرید</h3>
+                        </div>
+
+                        <div class="order-summary-top">
+                            @foreach (var item in Model.OrderDetails)
+                            {
+                                allPrice += item.TotalPrice;
+                                if (!sellers.Any(c => c == item.SellerId))
+                                {
+                                    sellers.Add(item.SellerId);
+                                }
+                                <div class="order-summary-img-price">
+                                    <div class="order-summary-img-title">
+                                        <div class="order-summary-img">
+                                            <a href="/Product/@item.ProductId?product=@item.ProductName"><img src="~/ProductImag/@item.PictureName" alt="@item.ProductName @item.ProductFeatureTitle"></a>
+                                        </div>
+                                        <div class="order-summary-title">
+                                            <h4> @item.ProductName @item.ProductFeatureTitle <span>× @item.Count</span></h4>
+                                        </div>
+                                    </div>
+                                    <div class="order-summary-price">
+                                        <span>@item.TotalPrice.ToString("#,0") تومان</span>
+                                    </div>
+                                </div>
+                            }
+                            @{
+                                foreach (var item in sellers)
+                                {
+                                    foreach (var otem in Model.OrderDetails)
+                                    {
+                                        if (otem.SellerId == item)
+                                        {
+                                            eachCost += otem.ShippingCost;
+                                            eachNum++;
+                                        }
+                                    }
+                                    cost += (eachCost / eachNum);
+                                    eachNum = 0;
+                                    eachCost = 0;
+                                }
+                            }
+                        </div>
+
+                        <div class="order-summary-middle">
+                            <ul>
+                                <li>
+                                    قیمت<h4>@allPrice.ToString("#,0") تومان</h4>
+                                </li>
+                                <li>
+                                    تخفیف از کد<h4><span></span><span class="price">@Model.Discount.ToString("#,0") تومان</span></h4>
+                                </li>
+                                <li>
+                                    هزینه ارسال<h4><span></span><span class="price">@(cost.ToString("#,0")) تومان</span></h4>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="order-summary-bottom">
+                            <h4>جمع کل<span>@((allPrice - Model.Discount + cost).ToString("#,0")) تومان</span></h4>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="order-summary-bottom">
+                            <h4> کالایی در سبد خریدتان ندارید 🥲</h4>
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}
